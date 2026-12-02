@@ -158,8 +158,8 @@
    "type": "howto",
    "question": "기업 수요조사 설문은 어떻게 설계하나요?",
    "area": "산업 컨설팅",
-   "status": "pending",
-   "post": null
+   "status": "done",
+   "post": "corporate-demand-survey-design"
   },
   {
    "id": "t17",

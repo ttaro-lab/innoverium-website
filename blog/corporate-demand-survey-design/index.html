@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>기업 수요조사 설문은 어떻게 설계하나요? 보고서에 넣을 숫자부터 정하고 문항을 거꾸로 씁니다</title>
+<meta name="description" content="기업 수요조사 설문 설계 순서를 정리했습니다. 용도별 산출 수치, 모집단 명부, 의향보다 시기·면적·조건을 묻는 문항, 응답 수별 표본오차, 개인정보 수집·이용 동의와 통계 승인 확인, 의향 강도별 집계 방법까지 담았습니다.">
+<link rel="canonical" href="https://www.innoverium.com/blog/corporate-demand-survey-design/">
+<link rel="alternate" type="application/rss+xml" title="이노베리움 블로그" href="https://www.innoverium.com/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="기업 수요조사 설문은 어떻게 설계하나요? 보고서에 넣을 숫자부터 정하고 문항을 거꾸로 씁니다">
+<meta property="og:description" content="기업 수요조사 설문 설계 순서를 정리했습니다. 용도별 산출 수치, 모집단 명부, 의향보다 시기·면적·조건을 묻는 문항, 응답 수별 표본오차, 개인정보 수집·이용 동의와 통계 승인 확인, 의향 강도별 집계 방법까지 담았습니다.">
+<meta property="og:url" content="https://www.innoverium.com/blog/corporate-demand-survey-design/">
+<meta property="og:site_name" content="이노베리움">
+<meta property="og:locale" content="ko_KR">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+main.post{max-width:820px;margin:0 auto;padding:52px 24px 88px}
+.cta{border-radius:20px}.tbl table{border-radius:12px}
+.kind{font-family:var(--head);font-size:.74rem;letter-spacing:.12em;color:var(--blue);text-transform:uppercase}
+main.post h1{font-family:var(--head);font-size:clamp(1.7rem,4vw,2.35rem);line-height:1.4;margin:10px 0 14px;font-weight:700;text-wrap:balance}
+.meta{font-size:.86rem;color:var(--mute);margin-bottom:28px}
+.lead{font-size:1.12rem;margin-bottom:24px}
+.lead strong,.ans strong{background:linear-gradient(transparent 64%,rgba(18,107,218,.16) 64%);font-weight:600}
+.sum{border-top:2px solid var(--navy);border-bottom:1px solid var(--line);padding:16px 0 14px;margin:28px 0 8px}
+.sum b{display:block;font-family:var(--head);font-size:.72rem;letter-spacing:.12em;color:var(--blue);margin-bottom:6px}
+.sum ol{padding-left:20px}.sum li{margin:2px 0}
+main.post h2{font-family:var(--head);font-size:1.38rem;margin:48px 0 12px;line-height:1.5;text-wrap:balance}
+main.post h3{font-size:1.04rem;margin:26px 0 6px}
+main.post p{margin:0 0 14px}
+ul.list{margin:0 0 16px 20px}
+.tbl{overflow-x:auto;margin:14px 0 22px}
+.tbl table{border-collapse:collapse;width:100%;min-width:460px;font-size:.93rem}
+.tbl caption{caption-side:top;text-align:left;color:var(--mute);font-size:.82rem;padding-bottom:6px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+.tbl th{background:var(--sky);font-weight:600}
+.src{font-size:.9rem;color:var(--mute)}.src li{margin:4px 0 4px 18px}
+.src a{color:var(--blue)}
+.cta{margin:48px 0 0;padding:24px 26px;background:var(--navy);color:#fff}
+.cta p{color:#C9D4E6;margin-bottom:6px}
+.cta .mail{font-family:var(--head);color:#fff;font-size:1.05rem}
+.tags{margin-top:26px;font-size:.85rem;color:var(--mute)}
+.more{margin-top:48px;border-top:1px solid var(--navy);padding-top:20px}
+.more h2{margin-top:0!important;font-size:1.05rem!important}
+.more a{display:block;text-decoration:none;padding:9px 0;border-bottom:1px solid var(--line)}
+.more a:hover{color:var(--blue)}
+.posts{list-style:none;border-top:1px solid var(--navy);margin-top:20px}
+.posts li{border-bottom:1px solid var(--line);padding:22px 0}
+.posts a{text-decoration:none;font-size:1.16rem;font-weight:600;line-height:1.5;display:block;margin:4px 0 6px}
+.posts a:hover{color:var(--blue)}
+.posts p{color:var(--text-2);font-size:.95rem;margin:0}
+.posts time{font-family:var(--head);font-size:.78rem;color:var(--mute);margin-left:8px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://www.innoverium.com/#org", "name": "이노베리움", "alternateName": "INNOVERIUM", "legalName": "이노베리움 주식회사", "url": "https://www.innoverium.com/", "email": "innoverium@gmail.com", "foundingDate": "2025", "founder": {"@type": "Person", "name": "한진아"}, "description": "이노베리움은 정책 기획, R&D 기획, 조사분석을 수행하고 스마트팜 기술을 연구개발하는 대전의 전문 과학기술서비스 기업입니다.", "address": {"@type": "PostalAddress", "addressCountry": "KR", "addressRegion": "대전광역시", "addressLocality": "대전광역시 유성구", "streetAddress": "대전광역시 유성구 은구비남로33번길 13-8, 304호"}, "taxID": "416-88-03156", "knowsAbout": ["스마트 농업", "산림·수목원 R&D", "에너지·수소·바이오 항공유", "우주산업 입지", "데이터·AI 산업육성", "피지컬 AI", "그린바이오 소재(식품·화장품)", "스마트팜", "기술사업화·실증"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "@id": "https://www.innoverium.com/blog/corporate-demand-survey-design/#post", "mainEntityOfPage": "https://www.innoverium.com/blog/corporate-demand-survey-design/", "headline": "기업 수요조사 설문은 어떻게 설계하나요? 보고서에 넣을 숫자부터 정하고 문항을 거꾸로 씁니다", "description": "기업 수요조사 설문 설계 순서를 정리했습니다. 용도별 산출 수치, 모집단 명부, 의향보다 시기·면적·조건을 묻는 문항, 응답 수별 표본오차, 개인정보 수집·이용 동의와 통계 승인 확인, 의향 강도별 집계 방법까지 담았습니다.", "datePublished": "2026-12-02", "dateModified": "2026-12-02", "inLanguage": "ko-KR", "author": {"@id": "https://www.innoverium.com/#org"}, "publisher": {"@id": "https://www.innoverium.com/#org"}, "keywords": "기업수요조사, 설문설계, 수요조사, 표본오차, 입주수요, 사전타당성, 입지분석, 개인정보동의, 조사분석", "citation": ["https://www.law.go.kr/법령/개인정보보호법", "https://www.privacy.go.kr/front/contents/cntntsView.do?contsNo=44", "https://kosis.kr/serviceInfo/statisInstitution.do", "https://news.seoul.go.kr/gov/archives/528087"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://www.innoverium.com/"}, {"@type": "ListItem", "position": 2, "name": "블로그", "item": "https://www.innoverium.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "기업 수요조사 설문은 어떻게 설계하나요? 보고서에 넣을 숫자부터 정하고 문항을 거꾸로 씁니다", "item": "https://www.innoverium.com/blog/corporate-demand-survey-design/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "기업 수요조사 설문은 어떻게 설계하나요?", "acceptedAnswer": {"@type": "Answer", "text": "보고서에 넣을 수요 수치를 먼저 정하고, 그 수치를 계산할 문항과 응답 대상, 필요한 응답 수를 거꾸로 정합니다. 문항을 확정하기 전에 5~10곳 예비조사로 고칩니다."}}, {"@type": "Question", "name": "입주 의향 응답을 그대로 수요로 써도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "그대로 쓰면 수요가 부풀려집니다. 관심, 검토 중, 확정으로 나눠 합산하고 사업 규모는 확정과 검토 중 수요를 기준으로 잡습니다."}}, {"@type": "Question", "name": "응답 기업이 적으면 결과를 쓸 수 없나요?", "acceptedAnswer": {"@type": "Answer", "text": "모집단이 작은 분야는 전수조사 결과로 보고 응답률과 미응답 기업 분포를 함께 적습니다. 숫자가 부족한 부분은 주요 기업 심층 인터뷰로 보완합니다."}}, {"@type": "Question", "name": "설문 문항은 몇 개가 적당한가요?", "acceptedAnswer": {"@type": "Answer", "text": "개수보다 응답 시간 15분 안쪽을 기준으로 잡습니다. 보고서 표에 쓰이지 않는 문항은 지웁니다."}}, {"@type": "Question", "name": "기업 담당자 연락처를 받을 때 동의가 필요한가요?", "acceptedAnswer": {"@type": "Answer", "text": "담당자 이름과 연락처는 개인정보이므로 수집·이용 목적, 항목, 보유·이용 기간, 거부 권리와 불이익을 알리고 동의를 받습니다. 연락처 문항은 선택 항목으로 두는 편이 응답률에도 낫습니다."}}, {"@type": "Question", "name": "정부 기술수요조사와 기업 수요조사는 같은 것인가요?", "acceptedAnswer": {"@type": "Answer", "text": "부처·전문기관의 기술수요조사는 신규 R&D 과제 후보를 공고로 제안받는 절차입니다. 기업 수요조사는 특정 시설, 입지, 지원사업에 대한 기업의 계획과 조건을 설문으로 묻는 조사입니다."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<div class="util"><div class="in"><a href="/blog/">블로그</a><a href="/#contact">문의하기</a></div></div>
+<header class="hd"><div class="in"><a class="logo" href="/" aria-label="이노베리움 홈"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="#126BDA"/><path d="M9 27 L20 12 L31 27" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M20 30 C14 30 12 25 13 21 C17 21 20 24 20 30Z" fill="#7DDB8A"/><path d="M20 30 C26 30 28 25 27 21 C23 21 20 24 20 30Z" fill="#C6F0A8"/></svg><span><b>이노베리움</b><small>INNOVERIUM</small></span></a><nav class="gnb" id="gnb" aria-label="주메뉴"><ul><li class="d1"><a href="/about/">회사소개</a><ul class="d2"><li><a href="/about/">회사 개요</a></li><li><a href="/about/#projects">수행실적</a></li><li><a href="/about/#team">조직·인력</a></li><li><a href="/about/#location">오시는 길</a></li></ul></li><li class="d1"><a href="/business/policy/">정책 기획</a><ul class="d2"><li><a href="/business/policy/#scope">주요 업무</a></li><li><a href="/business/policy/#process">진행 순서</a></li><li><a href="/business/policy/#track">수행실적</a></li></ul></li><li class="d1"><a href="/business/rnd/">R&amp;D 기획</a><ul class="d2"><li><a href="/business/rnd/#scope">주요 업무</a></li><li><a href="/business/rnd/#process">진행 순서</a></li><li><a href="/business/rnd/#track">수행실적</a></li></ul></li><li class="d1"><a href="/business/analysis/">조사분석</a><ul class="d2"><li><a href="/business/analysis/#scope">주요 업무</a></li><li><a href="/business/analysis/#process">진행 순서</a></li><li><a href="/business/analysis/#track">수행실적</a></li><li><a href="/business/analysis/#related">연계 업무</a></li></ul></li><li class="d1"><a href="/research/">연구개발</a><ul class="d2"><li><a href="/research/#smart-farm">스마트팜</a></li><li><a href="/research/#develop">개발 내용</a></li><li><a href="/research/#patent">핵심 특허</a></li><li><a href="/research/#roadmap">상용화 로드맵</a></li></ul></li><li class="d1 on"><a href="/blog/" aria-current="page">알림마당</a><ul class="d2"><li><a href="/blog/">블로그</a></li><li><a href="/#contact">문의하기</a></li></ul></li></ul></nav><button class="menu-btn" aria-label="전체메뉴" aria-expanded="false" aria-controls="gnb" onclick="var h=document.querySelector('.hd');h.classList.toggle('open');this.setAttribute('aria-expanded',h.classList.contains('open'))"><i></i><i></i><i></i></button></div><div class="mega-bg"></div></header>
+<main class="post" id="main">
+<article>
+<div class="crumb"><a href="/">홈</a> › <a href="/blog/">블로그</a></div>
+<div class="kind">절차·방법</div>
+<h1>기업 수요조사 설문은 어떻게 설계하나요? 보고서에 넣을 숫자부터 정하고 문항을 거꾸로 씁니다</h1>
+<div class="meta"><time datetime="2026-12-02">2026년 12월 2일</time> · 5분 읽기 · 이노베리움</div>
+<p class="lead"><strong>기업 수요조사 설문 설계는 보고서에 들어갈 수요 수치를 먼저 정하고, 그 수치를 계산할 문항과 응답 대상, 응답 수를 거꾸로 정하는 일입니다.</strong></p>
+<div class="sum"><b>핵심 요약</b><ol><li>순서: 산출 수치 정의, 모집단 명부 확보, 문항 작성, 예비조사, 배포·독려, 의향 강도별 집계</li><li>문항: &#x27;의향이 있습니까&#x27; 대신 시기·면적·투자 규모·전제 조건을 숫자로 묻고 응답을 관심·검토·확정으로 나눔</li><li>응답 수: 95% 신뢰수준에서 100곳이면 오차 ±9.8%p, 400곳이면 ±4.9%p이며 모집단이 작으면 전수조사</li></ol></div>
+<h2>설문지를 쓰기 전에 무엇을 정해야 하나요?</h2>
+<p class="ans"><strong>보고서 표에 들어갈 숫자와 그 숫자가 쓰일 판단을 먼저 정합니다.</strong></p>
+<p>설문지는 과업에서 거의 마지막에 확정하는 문서입니다. 입지분석이라면 후보지별 입주 수요 면적이, 시설 설립 사전타당성이라면 연간 이용 건수와 이용료 지불 의향이 보고서에 들어갑니다. 이 숫자가 정해지지 않은 채 문항부터 쓰면 응답은 많이 받고도 계산에 쓸 수 없는 결과가 남습니다.</p>
+<p>그래서 착수 회의에서 발주기관과 &#x27;결과 보고서의 어느 표를 채울 조사인가&#x27;를 먼저 맞춥니다. 표의 칸이 곧 필요한 문항 목록입니다.</p>
+<div class="tbl"><table><caption>조사 용도별로 보고서에 들어가는 수치와 꼭 필요한 문항</caption><thead><tr><th>조사 용도</th><th>보고서에 들어가는 수치</th><th>꼭 필요한 문항</th></tr></thead><tbody><tr><td>산업단지·투자진흥지구 입지분석</td><td>후보지별 입주 수요 면적, 희망 입주 시기</td><td>이전·증설 계획, 필요 부지 면적, 희망 지역, 입지 결정 조건</td></tr><tr><td>기관·시설 설립 사전타당성</td><td>연간 예상 이용 건수, 이용료 지불 의향</td><td>이용할 서비스, 연간 이용 횟수, 지금 쓰는 대안과 그 비용</td></tr><tr><td>신규 지원사업·R&amp;D 기획</td><td>참여 희망 기업 수, 지원 유형별 수요</td><td>애로 기술, 필요한 지원 형태, 부담 가능한 자부담 범위</td></tr><tr><td>지역 산업 육성 전략</td><td>업종별 애로 요인 순위, 채용 수요</td><td>최근 매출·고용 추이, 채용 계획, 애로 요인</td></tr></tbody></table></div>
+<h2>응답 대상 기업은 어떻게 고르나요?</h2>
+<p class="ans"><strong>모집단 명부를 먼저 만들고 업종·지역·규모 기준을 문서로 고정합니다.</strong></p>
+<p>명부는 지자체 기업 현황, 산업단지 입주기업 목록, 업종 협회 회원사, 발주기관의 지원사업 참여기업 목록을 합쳐 만듭니다. 중복을 지우고 폐업 기업을 걸러낸 뒤 남은 수가 모집단입니다. 이 숫자가 없으면 응답률도, 표본오차도 계산할 수 없습니다.</p>
+<p>우주나 수소처럼 업종 범위가 좁은 분야는 모집단이 수백 곳에 그치는 일이 많습니다. 이럴 때는 표본을 뽑지 않고 전체에 배포합니다. 대상 기준은 &#x27;우주 부품 제조 및 관련 소프트웨어 기업, 본사 또는 공장이 광역권 안&#x27; 식으로 문장 하나로 적어 보고서 부록에 남깁니다.</p>
+<h2>문항은 어떤 순서와 형식으로 쓰나요?</h2>
+<p class="ans"><strong>기본정보, 현황, 계획, 조건, 의견 순으로 두고 계획은 반드시 숫자로 묻습니다.</strong></p>
+<p>가장 흔한 실수는 &#x27;입주 의향이 있습니까&#x27; 한 문항으로 수요를 세는 것입니다. 비용이 들지 않는 질문에는 긍정 응답이 쉽게 나옵니다. 의향 대신 시기(연도), 필요 면적, 투자 규모, 고용 계획을 숫자로 받고, 분양가나 지원 조건 같은 전제를 바꿔 가며 응답이 어떻게 달라지는지 묻습니다.</p>
+<p>한 문항에 두 가지를 묻지 않습니다. &#x27;인력과 자금 중 무엇이 부족합니까&#x27; 같은 문항은 둘 다 부족한 기업이 답할 곳이 없습니다. 응답 시간은 15분 안쪽을 목표로 잡고, 보고서 표에 쓰이지 않는 문항은 지웁니다.</p>
+<div class="tbl"><table><caption>고쳐 쓴 문항 예시</caption><thead><tr><th>처음 문항</th><th>고친 문항</th><th>고친 이유</th></tr></thead><tbody><tr><td>입주 의향이 있습니까?</td><td>3년 안에 이전·증설 계획이 있습니까? 있다면 예정 연도와 필요 부지 면적을 적어 주십시오.</td><td>의향만 물으면 수요가 부풀려짐</td></tr><tr><td>어떤 지원이 필요하십니까?</td><td>다음 지원 가운데 자부담을 내고도 신청할 항목을 모두 고르십시오.</td><td>비용 조건이 없으면 모든 항목에 표시함</td></tr><tr><td>귀사의 기술 수준은 어느 정도입니까?</td><td>주력 제품의 공정 가운데 외부에 맡기는 공정을 모두 고르십시오.</td><td>자기 평가 대신 확인 가능한 사실을 물음</td></tr></tbody></table></div>
+<h2>몇 곳이 응답해야 결과를 믿을 수 있나요?</h2>
+<p class="ans"><strong>모집단이 작으면 전수조사를, 크면 허용할 오차에서 필요한 응답 수를 거꾸로 계산합니다.</strong></p>
+<p>무작위로 뽑은 응답을 가정하고 95% 신뢰수준, 응답 비율 50%로 계산하면 응답 100곳의 오차는 ±9.8%p, 200곳은 ±6.9%p, 400곳은 ±4.9%p입니다. 모집단이 300곳이고 그중 150곳이 답했다면 유한모집단 보정을 거쳐 ±5.7%p로 줄어듭니다.</p>
+<p>배포 수는 목표 응답 수를 예상 응답률로 나눠 정합니다. 다만 자발적으로 답한 기업은 사업에 관심이 큰 쪽으로 쏠립니다. 응답 기업과 미응답 기업의 업종·규모 분포를 나란히 비교해 보고서에 적어야 이 쏠림을 읽는 사람이 판단할 수 있습니다.</p>
+<div class="tbl"><table><caption>응답 수별 표본오차(95% 신뢰수준, 응답 비율 50% 가정)</caption><thead><tr><th>응답 수</th><th>모집단 크기</th><th>표본오차</th></tr></thead><tbody><tr><td>100곳</td><td>충분히 큼</td><td>±9.8%p</td></tr><tr><td>200곳</td><td>충분히 큼</td><td>±6.9%p</td></tr><tr><td>400곳</td><td>충분히 큼</td><td>±4.9%p</td></tr><tr><td>100곳</td><td>300곳</td><td>±8.0%p</td></tr><tr><td>150곳</td><td>300곳</td><td>±5.7%p</td></tr></tbody></table></div>
+<h2>개인정보 동의와 통계 승인은 무엇을 확인하나요?</h2>
+<p class="ans"><strong>담당자 연락처를 받으면 수집·이용 동의를 받고, 국가통계로 낼 계획이면 승인 대상인지 봅니다.</strong></p>
+<p>회사 정보만 받으면 개인정보 문제는 거의 없지만, 후속 인터뷰를 위해 담당자 이름과 연락처를 받는 순간 개인정보 보호법이 적용됩니다. 개인정보 보호법 제15조는 동의를 받을 때 수집·이용 목적, 수집 항목, 보유·이용 기간, 동의를 거부할 권리와 거부에 따른 불이익을 알리도록 합니다. 설문 첫 화면에 이 네 가지를 표로 넣고, 연락처 문항은 선택 항목으로 둡니다.</p>
+<p>국가통계포털(KOSIS)의 통계작성기관 안내에 따르면 중앙행정기관과 지방자치단체가 아닌 법인이 국가통계를 작성하려면 승인을 받아야 합니다. 같은 문항으로 해마다 조사해 공표할 계획이라면 일회성 용역 설문과 성격이 달라지므로, 착수 단계에서 발주기관 통계 담당 부서에 해당 여부를 묻습니다.</p>
+<h2>예비조사와 배포는 어떻게 진행하나요?</h2>
+<p class="ans"><strong>5~10곳에 먼저 돌려 응답 시간과 오해한 문항을 고친 뒤 공문, 온라인 배포, 전화 독려를 함께 씁니다.</strong></p>
+<p>예비조사에서는 응답을 받는 것보다 응답자가 어디서 멈칫했는지를 듣는 데 시간을 씁니다. 면적 단위를 평으로 적는 기업이 나오면 단위를 ㎡로 못 박고 환산표를 붙입니다.</p>
+<p>본 조사는 발주기관 명의의 협조 공문을 먼저 보내고 온라인 설문 링크를 이어 보냅니다. 마감 1주 전과 3일 전에 미응답 기업에 전화를 겁니다. 이때 받는 짧은 답변도 기록해 두면 미응답 사유를 보고서에 적을 수 있습니다.</p>
+<h2>결과는 보고서에 어떻게 적어야 하나요?</h2>
+<p class="ans"><strong>응답 수, 응답률, 의향 강도, 전제 조건을 함께 적고 확정 수요와 잠재 수요를 나눕니다.</strong></p>
+<p>의향 강도는 관심, 검토 중, 확정 세 단계로 나눕니다. 확정은 투자 계획이 내부 의결을 거쳤거나 투자의향서를 낸 경우로 좁게 잡습니다. 수요 면적은 단계별로 따로 합산하고, 사업 규모는 확정과 검토 중 수요를 기준으로 잡습니다. 관심 단계 수요는 확장 시나리오에만 씁니다.</p>
+<p>이노베리움은 조사분석 업무로 사전타당성 검토, 입지분석과 기업 수요조사를 수행합니다. 2025년 대전과학산업진흥원의 우주산업 투자진흥지구 입지분석 및 기업 수요조사에서는 입지 평가와 수요조사를 한 과업 안에서 함께 다뤘습니다.</p>
+<h2>자주 묻는 질문</h2>
+<h3>기업 수요조사 설문은 어떻게 설계하나요?</h3><p>보고서에 넣을 수요 수치를 먼저 정하고, 그 수치를 계산할 문항과 응답 대상, 필요한 응답 수를 거꾸로 정합니다. 문항을 확정하기 전에 5~10곳 예비조사로 고칩니다.</p>
+<h3>입주 의향 응답을 그대로 수요로 써도 되나요?</h3><p>그대로 쓰면 수요가 부풀려집니다. 관심, 검토 중, 확정으로 나눠 합산하고 사업 규모는 확정과 검토 중 수요를 기준으로 잡습니다.</p>
+<h3>응답 기업이 적으면 결과를 쓸 수 없나요?</h3><p>모집단이 작은 분야는 전수조사 결과로 보고 응답률과 미응답 기업 분포를 함께 적습니다. 숫자가 부족한 부분은 주요 기업 심층 인터뷰로 보완합니다.</p>
+<h3>설문 문항은 몇 개가 적당한가요?</h3><p>개수보다 응답 시간 15분 안쪽을 기준으로 잡습니다. 보고서 표에 쓰이지 않는 문항은 지웁니다.</p>
+<h3>기업 담당자 연락처를 받을 때 동의가 필요한가요?</h3><p>담당자 이름과 연락처는 개인정보이므로 수집·이용 목적, 항목, 보유·이용 기간, 거부 권리와 불이익을 알리고 동의를 받습니다. 연락처 문항은 선택 항목으로 두는 편이 응답률에도 낫습니다.</p>
+<h3>정부 기술수요조사와 기업 수요조사는 같은 것인가요?</h3><p>부처·전문기관의 기술수요조사는 신규 R&amp;D 과제 후보를 공고로 제안받는 절차입니다. 기업 수요조사는 특정 시설, 입지, 지원사업에 대한 기업의 계획과 조건을 설문으로 묻는 조사입니다.</p>
+<h2>참고 자료</h2><ul class="src">
+<li><a href="https://www.law.go.kr/법령/개인정보보호법" rel="noopener" target="_blank">개인정보 보호법 제15조(개인정보의 수집·이용)</a> · 국가법령정보센터 · 2026</li>
+<li><a href="https://www.privacy.go.kr/front/contents/cntntsView.do?contsNo=44" rel="noopener" target="_blank">개인정보 수집·이용 동의 양식</a> · 개인정보보호위원회 개인정보 포털 · 2026</li>
+<li><a href="https://kosis.kr/serviceInfo/statisInstitution.do" rel="noopener" target="_blank">통계작성기관 안내(통계작성 지정기관과 승인 제도)</a> · 국가통계포털(KOSIS) · 2026</li>
+<li><a href="https://news.seoul.go.kr/gov/archives/528087" rel="noopener" target="_blank">서울시 국가승인통계 현황</a> · 서울특별시 · 2026-07-30</li>
+</ul>
+<div class="cta"><p>이노베리움에 R&D 기획·컨설팅을 문의하려면</p><a class="mail" href="mailto:innoverium@gmail.com">innoverium@gmail.com</a></div>
+<div class="tags">#기업수요조사 #설문설계 #수요조사 #표본오차 #입주수요 #사전타당성 #입지분석 #개인정보동의 #조사분석</div>
+<nav class="more"><h2>다른 글</h2><a href="/blog/what-is-physical-ai/">피지컬 AI란 무엇인가요? 현실을 인식하고 판단해 기계의 몸을 움직이는 AI입니다</a><a href="/blog/investment-networking-day-planning/">투자 네트워킹 데이를 기획할 때 무엇을 챙겨야 하나요? 성과 정의, 기업·투자자 매칭, 사후 추적 세 가지입니다</a><a href="/blog/forest-rnd-new-program-planning/">산림 분야 신규 R&amp;D 사업 기획은 어떻게 진행되나요? 정책 근거, 기획요소, 사전점검 순서로 갑니다</a><a href="/blog/post-licensing-smart-agriculture-rnd/">스마트 농업 기술을 기술이전받은 뒤 연구개발은 어떻게 준비하나요? TRL 진단, 간극 분석, 정부 R&amp;D 연결, 실증 순서입니다</a></nav>
+</article>
+</main>
+<footer class="ft"><div class="in"><div class="ft-top"><ul class="ft-links"><li><a href="/about/">회사소개</a></li><li><a href="/about/#location">오시는 길</a></li><li><a href="/blog/feed.xml">RSS</a></li><li><a href="/#contact">문의하기</a></li></ul><label class="ft-sel"><span class="skip">사업분야 바로가기</span><select onchange="if(this.value)location.href=this.value"><option value="">사업분야 바로가기</option><option value="/about/">회사소개</option><option value="/business/policy/">정책 기획</option><option value="/business/rnd/">R&amp;D 기획</option><option value="/business/analysis/">조사분석</option><option value="/research/">연구개발</option><option value="/blog/">알림마당</option></select></label></div><div class="ft-brand"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="#126BDA"/><path d="M9 27 L20 12 L31 27" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M20 30 C14 30 12 25 13 21 C17 21 20 24 20 30Z" fill="#7DDB8A"/><path d="M20 30 C26 30 28 25 27 21 C23 21 20 24 20 30Z" fill="#C6F0A8"/></svg><b>이노베리움</b></div><address>대전광역시 유성구 은구비남로33번길 13-8, 304호 · 대표이사 한진아 · 사업자등록번호 416-88-03156<br>문의 <a href="mailto:innoverium@gmail.com">innoverium@gmail.com</a></address><p class="copy">Copyright © 2026 이노베리움 주식회사. All Rights Reserved.</p></div></footer>
+</body>
+</html>
