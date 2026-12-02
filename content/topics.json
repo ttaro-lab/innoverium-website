@@ -166,8 +166,8 @@
    "type": "define",
    "question": "효과성 분석과 성과분석은 어떻게 다른가요?",
    "area": "정책·R&D 기획",
-   "status": "pending",
-   "post": null
+   "status": "done",
+   "post": "effectiveness-vs-performance-analysis"
   },
   {
    "id": "t18",
