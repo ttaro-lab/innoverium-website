@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>스마트팜 AI 수요 예측은 어떻게 생산 계획이 되나요? 출하 주차의 물량을 정하고 정식일과 면적을 거꾸로 셉니다</title>
+<meta name="description" content="스마트팜에서 AI 수요 예측을 생산 계획으로 바꾸는 순서를 정리했습니다. 수요·가격 예측과 수확량 예측의 차이, 농업관측과 농림위성 같은 공공 데이터, 경기도농업기술원 수확량 예측 모델 결과, 정식일·면적 역산과 주간 재예측 방법을 담았습니다.">
+<link rel="canonical" href="https://www.innoverium.com/blog/smart-farm-ai-demand-forecast-production-planning/">
+<link rel="alternate" type="application/rss+xml" title="이노베리움 블로그" href="https://www.innoverium.com/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="스마트팜 AI 수요 예측은 어떻게 생산 계획이 되나요? 출하 주차의 물량을 정하고 정식일과 면적을 거꾸로 셉니다">
+<meta property="og:description" content="스마트팜에서 AI 수요 예측을 생산 계획으로 바꾸는 순서를 정리했습니다. 수요·가격 예측과 수확량 예측의 차이, 농업관측과 농림위성 같은 공공 데이터, 경기도농업기술원 수확량 예측 모델 결과, 정식일·면적 역산과 주간 재예측 방법을 담았습니다.">
+<meta property="og:url" content="https://www.innoverium.com/blog/smart-farm-ai-demand-forecast-production-planning/">
+<meta property="og:site_name" content="이노베리움">
+<meta property="og:locale" content="ko_KR">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+main.post{max-width:820px;margin:0 auto;padding:52px 24px 88px}
+.cta{border-radius:20px}.tbl table{border-radius:12px}
+.kind{font-family:var(--head);font-size:.74rem;letter-spacing:.12em;color:var(--blue);text-transform:uppercase}
+main.post h1{font-family:var(--head);font-size:clamp(1.7rem,4vw,2.35rem);line-height:1.4;margin:10px 0 14px;font-weight:700;text-wrap:balance}
+.meta{font-size:.86rem;color:var(--mute);margin-bottom:28px}
+.lead{font-size:1.12rem;margin-bottom:24px}
+.lead strong,.ans strong{background:linear-gradient(transparent 64%,rgba(18,107,218,.16) 64%);font-weight:600}
+.sum{border-top:2px solid var(--navy);border-bottom:1px solid var(--line);padding:16px 0 14px;margin:28px 0 8px}
+.sum b{display:block;font-family:var(--head);font-size:.72rem;letter-spacing:.12em;color:var(--blue);margin-bottom:6px}
+.sum ol{padding-left:20px}.sum li{margin:2px 0}
+main.post h2{font-family:var(--head);font-size:1.38rem;margin:48px 0 12px;line-height:1.5;text-wrap:balance}
+main.post h3{font-size:1.04rem;margin:26px 0 6px}
+main.post p{margin:0 0 14px}
+ul.list{margin:0 0 16px 20px}
+.tbl{overflow-x:auto;margin:14px 0 22px}
+.tbl table{border-collapse:collapse;width:100%;min-width:460px;font-size:.93rem}
+.tbl caption{caption-side:top;text-align:left;color:var(--mute);font-size:.82rem;padding-bottom:6px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+.tbl th{background:var(--sky);font-weight:600}
+.src{font-size:.9rem;color:var(--mute)}.src li{margin:4px 0 4px 18px}
+.src a{color:var(--blue)}
+.cta{margin:48px 0 0;padding:24px 26px;background:var(--navy);color:#fff}
+.cta p{color:#C9D4E6;margin-bottom:6px}
+.cta .mail{font-family:var(--head);color:#fff;font-size:1.05rem}
+.tags{margin-top:26px;font-size:.85rem;color:var(--mute)}
+.more{margin-top:48px;border-top:1px solid var(--navy);padding-top:20px}
+.more h2{margin-top:0!important;font-size:1.05rem!important}
+.more a{display:block;text-decoration:none;padding:9px 0;border-bottom:1px solid var(--line)}
+.more a:hover{color:var(--blue)}
+.posts{list-style:none;border-top:1px solid var(--navy);margin-top:20px}
+.posts li{border-bottom:1px solid var(--line);padding:22px 0}
+.posts a{text-decoration:none;font-size:1.16rem;font-weight:600;line-height:1.5;display:block;margin:4px 0 6px}
+.posts a:hover{color:var(--blue)}
+.posts p{color:var(--text-2);font-size:.95rem;margin:0}
+.posts time{font-family:var(--head);font-size:.78rem;color:var(--mute);margin-left:8px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://www.innoverium.com/#org", "name": "이노베리움", "alternateName": "INNOVERIUM", "legalName": "이노베리움 주식회사", "url": "https://www.innoverium.com/", "email": "innoverium@gmail.com", "foundingDate": "2025", "founder": {"@type": "Person", "name": "한진아"}, "description": "이노베리움은 정책 기획, R&D 기획, 조사분석을 수행하고 스마트팜 기술을 연구개발하는 대전의 전문 과학기술서비스 기업입니다.", "address": {"@type": "PostalAddress", "addressCountry": "KR", "addressRegion": "대전광역시", "addressLocality": "대전광역시 유성구", "streetAddress": "대전광역시 유성구 은구비남로33번길 13-8, 304호"}, "taxID": "416-88-03156", "knowsAbout": ["스마트 농업", "산림·수목원 R&D", "에너지·수소·바이오 항공유", "우주산업 입지", "데이터·AI 산업육성", "피지컬 AI", "그린바이오 소재(식품·화장품)", "스마트팜", "기술사업화·실증"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "@id": "https://www.innoverium.com/blog/smart-farm-ai-demand-forecast-production-planning/#post", "mainEntityOfPage": "https://www.innoverium.com/blog/smart-farm-ai-demand-forecast-production-planning/", "headline": "스마트팜 AI 수요 예측은 어떻게 생산 계획이 되나요? 출하 주차의 물량을 정하고 정식일과 면적을 거꾸로 셉니다", "description": "스마트팜에서 AI 수요 예측을 생산 계획으로 바꾸는 순서를 정리했습니다. 수요·가격 예측과 수확량 예측의 차이, 농업관측과 농림위성 같은 공공 데이터, 경기도농업기술원 수확량 예측 모델 결과, 정식일·면적 역산과 주간 재예측 방법을 담았습니다.", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "inLanguage": "ko-KR", "author": {"@id": "https://www.innoverium.com/#org"}, "publisher": {"@id": "https://www.innoverium.com/#org"}, "keywords": "스마트팜, AI수요예측, 수확량예측, 생산계획, 농업관측, 농업AX, 스마트농업, 다품종스마트팜, 농업데이터", "citation": ["https://www.newsis.com/view/NISX20260311_0003543903", "https://www.newsis.com/view/NISX20260715_0003710486", "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156729128", "https://nongup.gg.go.kr/wp-content/uploads/sites/2/2026/06/report_25_hort_12.pdf", "https://www.data.go.kr/data/15108734/fileData.do", "https://krei.re.kr/krei/page/32?deptGrp=4160000"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://www.innoverium.com/"}, {"@type": "ListItem", "position": 2, "name": "블로그", "item": "https://www.innoverium.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "스마트팜 AI 수요 예측은 어떻게 생산 계획이 되나요? 출하 주차의 물량을 정하고 정식일과 면적을 거꾸로 셉", "item": "https://www.innoverium.com/blog/smart-farm-ai-demand-forecast-production-planning/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "스마트팜에서 AI 수요 예측은 어떻게 생산 계획으로 이어지나요?", "acceptedAnswer": {"@type": "Answer", "text": "출하 주차별로 팔릴 물량을 먼저 정하고, 품종별 재배 기간을 빼서 정식일을, 예상 수확량으로 나눠 재배 면적을 정합니다. 매주 수요와 수확량을 다시 예측해 계획을 고칩니다."}}, {"@type": "Question", "name": "수요 예측과 수확량 예측은 왜 따로 만드나요?", "acceptedAnswer": {"@type": "Answer", "text": "쓰는 데이터와 오차 원인이 다르기 때문입니다. 따로 기록해야 계획이 어긋났을 때 시장 쪽 문제인지 재배 쪽 문제인지 가릴 수 있습니다."}}, {"@type": "Question", "name": "수확량 예측 모델은 얼마나 정확한가요?", "acceptedAnswer": {"@type": "Answer", "text": "경기도농업기술원 2025년 시험연구에서 오이 모델의 결정계수는 0.714, 방울토마토 모델은 0.88이었습니다. 계획에는 하나의 값보다 범위를 쓰는 편이 안전합니다."}}, {"@type": "Question", "name": "작은 농장도 수요 예측을 할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "농업관측 품목별 전망과 도매시장 가격 자료는 공개돼 있어 농장 규모와 관계없이 쓸 수 있습니다. 납품처별 주문 이력을 주차 단위로 쌓는 일부터 시작하면 됩니다."}}, {"@type": "Question", "name": "정부는 AI 수급 예측을 어떻게 추진하나요?", "acceptedAnswer": {"@type": "Answer", "text": "농림축산식품부는 2026년 3월 AX 전략에서 쌀·원예·축산 AI 수급 예측 모델 고도화와 농림위성 활용을 밝혔습니다. 하반기에는 생산자와 수급계획을 세워 적정 재배면적을 관리하겠다고 했습니다."}}, {"@type": "Question", "name": "모델 학습용 스마트팜 데이터는 어디서 구하나요?", "acceptedAnswer": {"@type": "Answer", "text": "농촌진흥청이 공공데이터포털에 스마트팜 현장 농가 데이터를 공개하고 있습니다. 2024 작기 기준 237농가, 9개 작물의 환경·생육 자료가 들어 있습니다."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<div class="util"><div class="in"><a href="/blog/">블로그</a><a href="/#contact">문의하기</a></div></div>
+<header class="hd"><div class="in"><a class="logo" href="/" aria-label="이노베리움 홈"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="#126BDA"/><path d="M9 27 L20 12 L31 27" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M20 30 C14 30 12 25 13 21 C17 21 20 24 20 30Z" fill="#7DDB8A"/><path d="M20 30 C26 30 28 25 27 21 C23 21 20 24 20 30Z" fill="#C6F0A8"/></svg><span><b>이노베리움</b><small>INNOVERIUM</small></span></a><nav class="gnb" id="gnb" aria-label="주메뉴"><ul><li class="d1"><a href="/about/">회사소개</a><ul class="d2"><li><a href="/about/">회사 개요</a></li><li><a href="/about/#projects">수행실적</a></li><li><a href="/about/#team">조직·인력</a></li><li><a href="/about/#location">오시는 길</a></li></ul></li><li class="d1"><a href="/business/policy/">정책 기획</a><ul class="d2"><li><a href="/business/policy/#scope">주요 업무</a></li><li><a href="/business/policy/#process">진행 순서</a></li><li><a href="/business/policy/#track">수행실적</a></li></ul></li><li class="d1"><a href="/business/rnd/">R&amp;D 기획</a><ul class="d2"><li><a href="/business/rnd/#scope">주요 업무</a></li><li><a href="/business/rnd/#process">진행 순서</a></li><li><a href="/business/rnd/#track">수행실적</a></li></ul></li><li class="d1"><a href="/business/analysis/">조사분석</a><ul class="d2"><li><a href="/business/analysis/#scope">주요 업무</a></li><li><a href="/business/analysis/#process">진행 순서</a></li><li><a href="/business/analysis/#track">수행실적</a></li><li><a href="/business/analysis/#related">연계 업무</a></li></ul></li><li class="d1"><a href="/research/">연구개발</a><ul class="d2"><li><a href="/research/#smart-farm">스마트팜</a></li><li><a href="/research/#develop">개발 내용</a></li><li><a href="/research/#patent">핵심 특허</a></li><li><a href="/research/#roadmap">상용화 로드맵</a></li></ul></li><li class="d1 on"><a href="/blog/" aria-current="page">알림마당</a><ul class="d2"><li><a href="/blog/">블로그</a></li><li><a href="/#contact">문의하기</a></li></ul></li></ul></nav><button class="menu-btn" aria-label="전체메뉴" aria-expanded="false" aria-controls="gnb" onclick="var h=document.querySelector('.hd');h.classList.toggle('open');this.setAttribute('aria-expanded',h.classList.contains('open'))"><i></i><i></i><i></i></button></div><div class="mega-bg"></div></header>
+<main class="post" id="main">
+<article>
+<div class="crumb"><a href="/">홈</a> › <a href="/blog/">블로그</a></div>
+<div class="kind">절차·방법</div>
+<h1>스마트팜 AI 수요 예측은 어떻게 생산 계획이 되나요? 출하 주차의 물량을 정하고 정식일과 면적을 거꾸로 셉니다</h1>
+<div class="meta"><time datetime="2026-12-04">2026년 12월 4일</time> · 5분 읽기 · 이노베리움</div>
+<p class="lead"><strong>스마트팜의 AI 수요 예측은 출하 주차별로 팔릴 물량과 가격을 추정한 값이고, 생산 계획은 이 값에서 정식일, 재배 면적, 환경 설정, 인력 일정을 거꾸로 계산해 정하는 일입니다.</strong></p>
+<div class="sum"><b>핵심 요약</b><ol><li>두 개의 예측: 팔릴 양과 값을 보는 수요 예측, 길러낼 양을 보는 수확량 예측을 따로 만들고 둘의 차이를 계획으로 메움</li><li>역산 순서: 출하 주차별 목표 물량, 정식일, 재배 면적, 환경·인력 일정, 매주 재예측과 조정</li><li>공공 데이터: 농업관측 품목별 전망, 2026년 AX 전략의 AI 수급 예측 고도화, 농진청 스마트팜 현장 농가 데이터</li></ol></div>
+<h2>수요 예측과 수확량 예측은 같은 말인가요?</h2>
+<p class="ans"><strong>다릅니다. 하나는 시장이 받아 줄 양을, 다른 하나는 온실이 내놓을 양을 추정합니다.</strong></p>
+<p>방울토마토를 기르는 농장을 예로 들면, 3월 둘째 주에 납품처가 몇 상자를 가져갈지와 그 주에 온실에서 몇 상자가 나올지는 서로 다른 질문입니다. 앞의 것이 수요 예측이고 뒤의 것이 수확량 예측입니다.</p>
+<p>현장에서는 둘을 묶어 &#x27;AI 예측&#x27;이라 부르는 일이 많습니다. 그러나 쓰는 데이터와 오차의 원인이 달라서, 모델도 따로 만들고 정확도도 따로 기록해야 나중에 어느 쪽이 틀렸는지 가릴 수 있습니다. 생산 계획은 두 숫자 사이의 간격을 메우는 결정의 묶음입니다.</p>
+<div class="tbl"><table><caption>수요 예측, 수확량 예측, 생산 계획 비교</caption><thead><tr><th>구분</th><th>답하는 질문</th><th>주로 쓰는 데이터</th><th>결과물</th></tr></thead><tbody><tr><td>수요·가격 예측</td><td>출하 주차에 얼마나, 얼마에 팔리나</td><td>판매처별 주문 이력, 도매시장 거래량·가격, 농업관측 전망</td><td>주차별 판매 가능 물량과 가격 범위</td></tr><tr><td>수확량 예측</td><td>그 주차에 온실에서 얼마나 나오나</td><td>온도·습도·CO₂·일사량, 초장·착과수 같은 생육 조사</td><td>주차별 예상 수확량</td></tr><tr><td>생산 계획</td><td>둘의 차이를 어떻게 줄이나</td><td>두 예측 결과, 작기 정보, 인력·설비 여건</td><td>정식일, 재배 면적, 환경 설정값, 작업 일정</td></tr></tbody></table></div>
+<h2>수요 쪽 예측에는 어떤 공공 데이터를 쓸 수 있나요?</h2>
+<p class="ans"><strong>농업관측 품목별 전망과 도매시장 거래 자료를 바탕에 두고, 농장 자체 주문 이력으로 좁힙니다.</strong></p>
+<p>한국농촌경제연구원 농업관측센터는 채소, 과일·과채, 축산, 곡물의 단기·중기 전망을 매월 내고, 토마토·오이·파프리카·참외 같은 시설 과채도 관측 품목에 들어 있습니다. 농림축산식품부가 2026년 3월 11일 발표한 &#x27;농업·농촌 인공지능 대전환(AX) 전략&#x27;은 쌀, 원예농산물, 축산물의 AI 수급 예측 모델을 고도화하고 농림위성으로 주요 작물의 재배면적과 출하면적을 모아 예측을 정밀화하겠다고 밝혔습니다. 7월 하반기 업무계획에서는 농림위성과 AI로 수급을 예측하고 생산자와 수급계획을 세워 적정 재배면적을 관리하겠다고 했습니다.</p>
+<p>이 전망들은 품목 전체의 공급과 가격을 다룹니다. 한 농장의 판매량으로 바꾸려면 납품처별 주문 이력과 계약 물량을 더해야 합니다. 계약재배 비중이 높은 농장은 주문 이력이, 도매 출하 비중이 높은 농장은 가격 전망이 예측의 중심이 됩니다.</p>
+<h2>수확량은 어떤 방식으로 예측하나요?</h2>
+<p class="ans"><strong>환경 센서 값과 주간 생육 조사를 입력으로 넣어 재배 주차별 수확량을 머신러닝으로 추정합니다.</strong></p>
+<p>경기도농업기술원은 2025년도 시험연구에서 오이와 방울토마토의 수확량 예측 모델을 만들었습니다. 오이는 16농가 자료로 XGBoost 모델을 써서 결정계수(R²) 0.714를, 방울토마토는 12농가 자료로 Gradient Boosting 모델을 써서 0.88을 얻었습니다. 방울토마토는 처음 38개 변수 가운데 정식 후 주차, 초장, 누적 외부 일사량, 적산온도 4개만 남겼습니다.</p>
+<p>결정계수 0.7은 수확량 변동의 약 30%를 설명하지 못한다는 뜻입니다. 그래서 계획에는 한 개의 숫자보다 &#x27;이 주차에 몇 상자에서 몇 상자 사이&#x27;라는 범위를 넣습니다. 학습 자료가 모자라면 농촌진흥청이 공공데이터포털에 올린 스마트팜 현장 농가 데이터를 참고할 수 있습니다. 2024 작기 기준 237농가의 환경·생육 자료가 토마토, 딸기, 파프리카, 오이 등 9개 작물로 나뉘어 있습니다.</p>
+<div class="tbl"><table><caption>경기도농업기술원 2025년 과채류 수확량 예측 모델</caption><thead><tr><th>작물</th><th>알고리즘</th><th>입력 변수</th><th>분석 자료</th><th>R²</th></tr></thead><tbody><tr><td>오이</td><td>XGBoost</td><td>정식 후 주차, 내부 온도·상대습도·CO₂, 외부 일사량</td><td>16농가 43건</td><td>0.714</td></tr><tr><td>방울토마토</td><td>Gradient Boosting</td><td>정식 후 주차, 초장, 누적 외부 일사량, 적산온도</td><td>12농가 47건</td><td>0.88</td></tr></tbody></table></div>
+<h2>두 예측을 생산 계획으로 바꾸는 순서는 어떻게 되나요?</h2>
+<p class="ans"><strong>출하 주차의 목표 물량을 먼저 정하고 정식일, 면적, 환경·인력 일정 순으로 거꾸로 계산합니다.</strong></p>
+<p>출발점은 달력의 앞이 아니라 뒤입니다. 판매처가 원하는 출하 주차와 물량이 정해지면, 품종별로 정식에서 첫 수확까지 걸리는 기간을 빼서 정식일을 잡습니다. 필요한 재배 면적이나 주수는 목표 물량을 단위 면적당 예상 수확량으로 나눠 구하고, 수확량 예측의 하단 값을 쓰면 물량이 모자랄 위험이 줄어듭니다.</p>
+<p>그다음에 환경 설정값과 작업 일정을 붙입니다. 수확이 몰리는 주차에는 수확·선별 인력을, 수요가 약한 주차에는 적과나 온도 조절로 수확 속도를 늦추는 계획을 미리 넣어 둡니다.</p>
+<div class="tbl"><table><caption>수요 예측에서 생산 계획까지 역산 단계</caption><thead><tr><th>단계</th><th>정하는 것</th><th>입력</th><th>산출물</th></tr></thead><tbody><tr><td>1. 목표 물량</td><td>출하 주차별 판매 목표</td><td>수요·가격 예측, 계약 물량</td><td>주차별 목표 물량표</td></tr><tr><td>2. 작기 역산</td><td>품종과 정식일</td><td>품종별 정식~첫 수확 기간</td><td>구역별 정식 일정</td></tr><tr><td>3. 면적 배분</td><td>재배 면적·주수</td><td>목표 물량, 단위 면적당 예상 수확량(하단 값)</td><td>구역별 재배 면적</td></tr><tr><td>4. 운영 일정</td><td>환경 설정값, 인력·자재 투입 시기</td><td>수확량 예측 곡선, 설비 여건</td><td>주간 작업 계획</td></tr><tr><td>5. 재예측</td><td>계획 수정 폭</td><td>매주 새로 들어온 센서·생육·주문 자료</td><td>수정 계획과 오차 기록</td></tr></tbody></table></div>
+<h2>계획과 실제가 어긋나면 무엇을 고치나요?</h2>
+<p class="ans"><strong>매주 두 예측을 다시 돌려 수요 쪽 오차인지 수확 쪽 오차인지 먼저 가리고 조정 수단을 고릅니다.</strong></p>
+<p>수요가 예측보다 줄었다면 판매처를 바꾸거나 출하를 늦추는 쪽으로, 수확이 예측보다 빠르다면 온도와 착과 관리로 속도를 늦추는 쪽으로 대응합니다. 원인을 가리지 않고 물량만 맞추면 다음 작기에 같은 오차가 반복됩니다.</p>
+<p>온실을 여러 구역으로 나눠 품종과 작기를 엇갈려 운영하는 다품종 농장은 조정 수단이 더 많습니다. 한 구역의 정식일을 1~2주 미루거나 다른 품종으로 바꿔 심는 결정을 구역 단위로 내릴 수 있기 때문입니다. 주차별 예측값과 실제값을 남겨 두면 그 자체가 다음 해 모델의 학습 자료가 됩니다.</p>
+<div class="tbl"><table><caption>오차 유형별 신호와 조정 수단</caption><thead><tr><th>오차 유형</th><th>먼저 보이는 신호</th><th>조정 수단</th></tr></thead><tbody><tr><td>수요 과소 예측</td><td>주문 증가, 도매 가격 상승</td><td>출하 앞당기기, 다음 구역 정식 앞당기기</td></tr><tr><td>수요 과대 예측</td><td>주문 감소, 가격 하락</td><td>판매처 추가, 저장·가공 전환, 다음 정식 늦추기</td></tr><tr><td>수확 과대 예측</td><td>착과수·과실 비대가 예측 곡선보다 느림</td><td>환경 설정 조정, 목표 물량 하향 통보</td></tr><tr><td>수확 과소 예측</td><td>수확 개시가 예측보다 빠름</td><td>수확 인력 앞당겨 배치, 추가 판매처 확보</td></tr></tbody></table></div>
+<h2>도입 전에 농장과 기관은 어떤 기록부터 갖춰야 하나요?</h2>
+<p class="ans"><strong>정식일, 주간 생육 조사, 판매처별 주차 출하 기록 세 가지를 같은 구역 단위로 남겨야 합니다.</strong></p>
+<p>센서 데이터는 장비가 자동으로 모으지만 정식일, 생육 조사, 출하 기록은 사람이 적어야 남습니다. 경기도농업기술원 모델도 환경 데이터는 센서 API로 받고 생육 데이터는 주 1회 엑셀로 올리는 방식이었습니다. 세 기록이 같은 구역 이름과 같은 주차 기준으로 묶여 있지 않으면 모델에 넣을 수 없습니다.</p>
+<p>농촌진흥청은 2025년 11월 19일 &#x27;농업과학기술 AI 융합 전략&#x27;에서 시설원예 최적환경 설정모델을 탑재한 통합관리 플랫폼 &#x27;아라온실&#x27; 상용화를 발표했습니다. 이노베리움은 한국전자기술연구원에서 기술이전받은 스마트 농업 특허로 기술개발실에서 AI 수요 예측 엔진과 다품종 정밀환경 그린바이오팜을 개발하고 있습니다.</p>
+<h2>자주 묻는 질문</h2>
+<h3>스마트팜에서 AI 수요 예측은 어떻게 생산 계획으로 이어지나요?</h3><p>출하 주차별로 팔릴 물량을 먼저 정하고, 품종별 재배 기간을 빼서 정식일을, 예상 수확량으로 나눠 재배 면적을 정합니다. 매주 수요와 수확량을 다시 예측해 계획을 고칩니다.</p>
+<h3>수요 예측과 수확량 예측은 왜 따로 만드나요?</h3><p>쓰는 데이터와 오차 원인이 다르기 때문입니다. 따로 기록해야 계획이 어긋났을 때 시장 쪽 문제인지 재배 쪽 문제인지 가릴 수 있습니다.</p>
+<h3>수확량 예측 모델은 얼마나 정확한가요?</h3><p>경기도농업기술원 2025년 시험연구에서 오이 모델의 결정계수는 0.714, 방울토마토 모델은 0.88이었습니다. 계획에는 하나의 값보다 범위를 쓰는 편이 안전합니다.</p>
+<h3>작은 농장도 수요 예측을 할 수 있나요?</h3><p>농업관측 품목별 전망과 도매시장 가격 자료는 공개돼 있어 농장 규모와 관계없이 쓸 수 있습니다. 납품처별 주문 이력을 주차 단위로 쌓는 일부터 시작하면 됩니다.</p>
+<h3>정부는 AI 수급 예측을 어떻게 추진하나요?</h3><p>농림축산식품부는 2026년 3월 AX 전략에서 쌀·원예·축산 AI 수급 예측 모델 고도화와 농림위성 활용을 밝혔습니다. 하반기에는 생산자와 수급계획을 세워 적정 재배면적을 관리하겠다고 했습니다.</p>
+<h3>모델 학습용 스마트팜 데이터는 어디서 구하나요?</h3><p>농촌진흥청이 공공데이터포털에 스마트팜 현장 농가 데이터를 공개하고 있습니다. 2024 작기 기준 237농가, 9개 작물의 환경·생육 자료가 들어 있습니다.</p>
+<h2>참고 자료</h2><ul class="src">
+<li><a href="https://www.newsis.com/view/NISX20260311_0003543903" rel="noopener" target="_blank">정부, 농업·농촌 AX 박차…AI 농장·드론 무인 자율화 추진</a> · 뉴시스 · 2026-03-11</li>
+<li><a href="https://www.newsis.com/view/NISX20260715_0003710486" rel="noopener" target="_blank">하반기 농림위성·AI로 농산물 수급관리…국정과제 속도</a> · 뉴시스 · 2026-07-15</li>
+<li><a href="https://www.korea.kr/briefing/policyBriefingView.do?newsId=156729128" rel="noopener" target="_blank">인공지능(AI)으로 농가 수입 20% 늘린다. 농촌진흥청 &#x27;농업과학기술 인공지능(AI) 융합 전략&#x27; 발표</a> · 농촌진흥청(정책브리핑) · 2025-11-19</li>
+<li><a href="https://nongup.gg.go.kr/wp-content/uploads/sites/2/2026/06/report_25_hort_12.pdf" rel="noopener" target="_blank">머신러닝 알고리즘을 활용한 과채류 수확량 예측 모델 개발(2025년도 시험연구보고서)</a> · 경기도농업기술원 · 2026-06</li>
+<li><a href="https://www.data.go.kr/data/15108734/fileData.do" rel="noopener" target="_blank">농촌진흥청_스마트팜 현장 농가 데이터</a> · 공공데이터포털(농촌진흥청) · 2026-06-11</li>
+<li><a href="https://krei.re.kr/krei/page/32?deptGrp=4160000" rel="noopener" target="_blank">농업관측센터 소개</a> · 한국농촌경제연구원 · 2026</li>
+</ul>
+<div class="cta"><p>이노베리움에 R&D 기획·컨설팅을 문의하려면</p><a class="mail" href="mailto:innoverium@gmail.com">innoverium@gmail.com</a></div>
+<div class="tags">#스마트팜 #AI수요예측 #수확량예측 #생산계획 #농업관측 #농업AX #스마트농업 #다품종스마트팜 #농업데이터</div>
+<nav class="more"><h2>다른 글</h2><a href="/blog/effectiveness-vs-performance-analysis/">효과성 분석과 성과분석은 어떻게 다른가요? 성과분석은 결과를 세고, 효과성 분석은 그 결과가 사업 덕분인지 가립니다</a><a href="/blog/corporate-demand-survey-design/">기업 수요조사 설문은 어떻게 설계하나요? 보고서에 넣을 숫자부터 정하고 문항을 거꾸로 씁니다</a><a href="/blog/what-is-physical-ai/">피지컬 AI란 무엇인가요? 현실을 인식하고 판단해 기계의 몸을 움직이는 AI입니다</a><a href="/blog/investment-networking-day-planning/">투자 네트워킹 데이를 기획할 때 무엇을 챙겨야 하나요? 성과 정의, 기업·투자자 매칭, 사후 추적 세 가지입니다</a></nav>
+</article>
+</main>
+<footer class="ft"><div class="in"><div class="ft-top"><ul class="ft-links"><li><a href="/about/">회사소개</a></li><li><a href="/about/#location">오시는 길</a></li><li><a href="/blog/feed.xml">RSS</a></li><li><a href="/#contact">문의하기</a></li></ul><label class="ft-sel"><span class="skip">사업분야 바로가기</span><select onchange="if(this.value)location.href=this.value"><option value="">사업분야 바로가기</option><option value="/about/">회사소개</option><option value="/business/policy/">정책 기획</option><option value="/business/rnd/">R&amp;D 기획</option><option value="/business/analysis/">조사분석</option><option value="/research/">연구개발</option><option value="/blog/">알림마당</option></select></label></div><div class="ft-brand"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="#126BDA"/><path d="M9 27 L20 12 L31 27" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M20 30 C14 30 12 25 13 21 C17 21 20 24 20 30Z" fill="#7DDB8A"/><path d="M20 30 C26 30 28 25 27 21 C23 21 20 24 20 30Z" fill="#C6F0A8"/></svg><b>이노베리움</b></div><address>대전광역시 유성구 은구비남로33번길 13-8, 304호 · 대표이사 한진아 · 사업자등록번호 416-88-03156<br>문의 <a href="mailto:innoverium@gmail.com">innoverium@gmail.com</a></address><p class="copy">Copyright © 2026 이노베리움 주식회사. All Rights Reserved.</p></div></footer>
+</body>
+</html>

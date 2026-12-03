@@ -166,8 +166,8 @@
    "type": "define",
    "question": "효과성 분석과 성과분석은 어떻게 다른가요?",
    "area": "정책·R&D 기획",
-   "status": "pending",
-   "post": null
+   "status": "done",
+   "post": "effectiveness-vs-performance-analysis"
   },
   {
    "id": "t18",
@@ -182,8 +182,8 @@
    "type": "howto",
    "question": "스마트팜에서 AI 수요 예측은 어떻게 생산 계획으로 이어지나요?",
    "area": "스마트팜",
-   "status": "pending",
-   "post": null
+   "status": "done",
+   "post": "smart-farm-ai-demand-forecast-production-planning"
   },
   {
    "id": "t20",
