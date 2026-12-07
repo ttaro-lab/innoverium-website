@@ -190,8 +190,8 @@
    "type": "define",
    "question": "기술사업화 실증 지원 사업이란 무엇인가요?",
    "area": "기술사업화",
-   "status": "pending",
-   "post": null
+   "status": "done",
+   "post": "technology-commercialization-demonstration-support"
   },
   {
    "id": "t21",
