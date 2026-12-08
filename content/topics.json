@@ -134,8 +134,8 @@
    "type": "trend",
    "question": "이번 달 그린바이오·스마트팜 정책과 지원사업은 무엇이 나왔나요?",
    "area": "동향",
-   "status": "pending",
-   "post": null
+   "status": "done",
+   "post": "green-bio-smart-farm-policy-watch-dec-2026"
   },
   {
    "id": "t14",
@@ -166,8 +166,8 @@
    "type": "define",
    "question": "효과성 분석과 성과분석은 어떻게 다른가요?",
    "area": "정책·R&D 기획",
-   "status": "pending",
-   "post": null
+   "status": "done",
+   "post": "effectiveness-vs-performance-analysis"
   },
   {
    "id": "t18",
@@ -182,16 +182,16 @@
    "type": "howto",
    "question": "스마트팜에서 AI 수요 예측은 어떻게 생산 계획으로 이어지나요?",
    "area": "스마트팜",
-   "status": "pending",
-   "post": null
+   "status": "done",
+   "post": "smart-farm-ai-demand-forecast-production-planning"
   },
   {
    "id": "t20",
    "type": "define",
    "question": "기술사업화 실증 지원 사업이란 무엇인가요?",
    "area": "기술사업화",
-   "status": "pending",
-   "post": null
+   "status": "done",
+   "post": "technology-commercialization-demonstration-support"
   },
   {
    "id": "t21",
