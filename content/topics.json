@@ -198,8 +198,8 @@
    "type": "trend",
    "question": "이번 분기 산림·탄소중립 분야 R&D 정책 변화는 무엇인가요?",
    "area": "동향",
-   "status": "pending",
-   "post": null
+   "status": "done",
+   "post": "forest-carbon-rnd-policy-q4-2026"
   },
   {
    "id": "t22",
