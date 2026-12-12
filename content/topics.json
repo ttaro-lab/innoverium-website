@@ -174,8 +174,8 @@
    "type": "case",
    "question": "우주산업 투자진흥지구 입지분석에서는 무엇을 봤나요?",
    "area": "산업 컨설팅",
-   "status": "pending",
-   "post": null
+   "status": "done",
+   "post": "space-industry-investment-zone-site-analysis"
   },
   {
    "id": "t19",
@@ -198,16 +198,16 @@
    "type": "trend",
    "question": "이번 분기 산림·탄소중립 분야 R&D 정책 변화는 무엇인가요?",
    "area": "동향",
-   "status": "pending",
-   "post": null
+   "status": "done",
+   "post": "forest-carbon-rnd-policy-q4-2026"
   },
   {
    "id": "t22",
    "type": "guide",
    "question": "지역 데이터 산업 육성 전략에는 무엇이 들어가야 하나요?",
    "area": "데이터·AI",
-   "status": "pending",
-   "post": null
+   "status": "done",
+   "post": "regional-data-industry-strategy"
   },
   {
    "id": "t23",
