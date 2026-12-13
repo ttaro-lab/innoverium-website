@@ -214,8 +214,8 @@
    "type": "define",
    "question": "TRM(기술로드맵)이란 무엇이고 어떻게 활용하나요?",
    "area": "정책·R&D 기획",
-   "status": "pending",
-   "post": null
+   "status": "done",
+   "post": "what-is-technology-roadmap-trm"
   },
   {
    "id": "t24",
