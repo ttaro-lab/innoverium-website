@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>특허 동향 분석 보고서는 어떤 순서로 만드나요? 기술분류표를 먼저 짜고, 숫자를 세기 전에 노이즈부터 걸러냅니다</title>
+<meta name="description" content="특허 동향 분석 보고서를 만드는 여섯 단계(범위·기술분류, 검색식, 유효특허 선별, 정량분석, 핵심특허·공백기술, 시사점)와 국가 R&amp;D 특허동향 심층분석 지원 유형, 자주 틀리는 지점을 정리했습니다.">
+<link rel="canonical" href="https://www.innoverium.com/blog/patent-trend-analysis-report-steps/">
+<link rel="alternate" type="application/rss+xml" title="이노베리움 블로그" href="https://www.innoverium.com/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="특허 동향 분석 보고서는 어떤 순서로 만드나요? 기술분류표를 먼저 짜고, 숫자를 세기 전에 노이즈부터 걸러냅니다">
+<meta property="og:description" content="특허 동향 분석 보고서를 만드는 여섯 단계(범위·기술분류, 검색식, 유효특허 선별, 정량분석, 핵심특허·공백기술, 시사점)와 국가 R&amp;D 특허동향 심층분석 지원 유형, 자주 틀리는 지점을 정리했습니다.">
+<meta property="og:url" content="https://www.innoverium.com/blog/patent-trend-analysis-report-steps/">
+<meta property="og:site_name" content="이노베리움">
+<meta property="og:locale" content="ko_KR">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+main.post{max-width:820px;margin:0 auto;padding:52px 24px 88px}
+.cta{border-radius:20px}.tbl table{border-radius:12px}
+.kind{font-family:var(--head);font-size:.74rem;letter-spacing:.12em;color:var(--blue);text-transform:uppercase}
+main.post h1{font-family:var(--head);font-size:clamp(1.7rem,4vw,2.35rem);line-height:1.4;margin:10px 0 14px;font-weight:700;text-wrap:balance}
+.meta{font-size:.86rem;color:var(--mute);margin-bottom:28px}
+.lead{font-size:1.12rem;margin-bottom:24px}
+.lead strong,.ans strong{background:linear-gradient(transparent 64%,rgba(18,107,218,.16) 64%);font-weight:600}
+.sum{border-top:2px solid var(--navy);border-bottom:1px solid var(--line);padding:16px 0 14px;margin:28px 0 8px}
+.sum b{display:block;font-family:var(--head);font-size:.72rem;letter-spacing:.12em;color:var(--blue);margin-bottom:6px}
+.sum ol{padding-left:20px}.sum li{margin:2px 0}
+main.post h2{font-family:var(--head);font-size:1.38rem;margin:48px 0 12px;line-height:1.5;text-wrap:balance}
+main.post h3{font-size:1.04rem;margin:26px 0 6px}
+main.post p{margin:0 0 14px}
+ul.list{margin:0 0 16px 20px}
+.tbl{overflow-x:auto;margin:14px 0 22px}
+.tbl table{border-collapse:collapse;width:100%;min-width:460px;font-size:.93rem}
+.tbl caption{caption-side:top;text-align:left;color:var(--mute);font-size:.82rem;padding-bottom:6px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+.tbl th{background:var(--sky);font-weight:600}
+.src{font-size:.9rem;color:var(--mute)}.src li{margin:4px 0 4px 18px}
+.src a{color:var(--blue)}
+.cta{margin:48px 0 0;padding:24px 26px;background:var(--navy);color:#fff}
+.cta p{color:#C9D4E6;margin-bottom:6px}
+.cta .mail{font-family:var(--head);color:#fff;font-size:1.05rem}
+.tags{margin-top:26px;font-size:.85rem;color:var(--mute)}
+.more{margin-top:48px;border-top:1px solid var(--navy);padding-top:20px}
+.more h2{margin-top:0!important;font-size:1.05rem!important}
+.more a{display:block;text-decoration:none;padding:9px 0;border-bottom:1px solid var(--line)}
+.more a:hover{color:var(--blue)}
+.posts{list-style:none;border-top:1px solid var(--navy);margin-top:20px}
+.posts li{border-bottom:1px solid var(--line);padding:22px 0}
+.posts a{text-decoration:none;font-size:1.16rem;font-weight:600;line-height:1.5;display:block;margin:4px 0 6px}
+.posts a:hover{color:var(--blue)}
+.posts p{color:var(--text-2);font-size:.95rem;margin:0}
+.posts time{font-family:var(--head);font-size:.78rem;color:var(--mute);margin-left:8px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://www.innoverium.com/#org", "name": "이노베리움", "alternateName": "INNOVERIUM", "legalName": "이노베리움 주식회사", "url": "https://www.innoverium.com/", "email": "innoverium@gmail.com", "foundingDate": "2025", "founder": {"@type": "Person", "name": "한진아"}, "description": "이노베리움은 정책 기획, R&D 기획, 조사분석을 수행하고 스마트팜 기술을 연구개발하는 대전의 전문 과학기술서비스 기업입니다.", "address": {"@type": "PostalAddress", "addressCountry": "KR", "addressRegion": "대전광역시", "addressLocality": "대전광역시 유성구", "streetAddress": "대전광역시 유성구 은구비남로33번길 13-8, 304호"}, "taxID": "416-88-03156", "knowsAbout": ["스마트 농업", "산림·수목원 R&D", "에너지·수소·바이오 항공유", "우주산업 입지", "데이터·AI 산업육성", "피지컬 AI", "그린바이오 소재(식품·화장품)", "스마트팜", "기술사업화·실증"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "@id": "https://www.innoverium.com/blog/patent-trend-analysis-report-steps/#post", "mainEntityOfPage": "https://www.innoverium.com/blog/patent-trend-analysis-report-steps/", "headline": "특허 동향 분석 보고서는 어떤 순서로 만드나요? 기술분류표를 먼저 짜고, 숫자를 세기 전에 노이즈부터 걸러냅니다", "description": "특허 동향 분석 보고서를 만드는 여섯 단계(범위·기술분류, 검색식, 유효특허 선별, 정량분석, 핵심특허·공백기술, 시사점)와 국가 R&D 특허동향 심층분석 지원 유형, 자주 틀리는 지점을 정리했습니다.", "datePublished": "2026-12-15", "dateModified": "2026-12-15", "inLanguage": "ko-KR", "author": {"@id": "https://www.innoverium.com/#org"}, "publisher": {"@id": "https://www.innoverium.com/#org"}, "keywords": "특허동향분석, 특허기술동향조사, 특허분석, 검색식, 유효특허, 핵심특허, 공백기술, 사전기획, R&D기획, 지식재산처", "citation": ["https://kipo.go.kr/ko/kpoContentView.do?menuCd=SCD0200321", "https://www.nepla.ai/law/%EA%B5%AD%EA%B0%80%EC%97%B0%EA%B5%AC%EA%B0%9C%EB%B0%9C%ED%98%81%EC%8B%A0%EB%B2%95-%EC%8B%9C%ED%96%89%EB%A0%B9", "https://biz.kista.re.kr/patentmap/downfiles/banner/2020%20%EA%B3%B5%EA%B3%B5RnD%20%ED%8A%B9%ED%97%88%EA%B8%B0%EC%88%A0%EB%8F%99%ED%96%A5%EC%A1%B0%EC%82%AC%20%EA%B0%80%EC%9D%B4%EB%93%9C%EB%9D%BC%EC%9D%B8(%EC%B5%9C%EC%A2%85).pdf", "https://www.easylaw.go.kr/CSA/template/hwp/csm/724/2-3-1-25/parsed/content.view.html", "https://biz.heraldcorp.com/article/10799384", "https://www.lawtimes.co.kr/news/articleViewAmp.html?idxno=216812"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://www.innoverium.com/"}, {"@type": "ListItem", "position": 2, "name": "블로그", "item": "https://www.innoverium.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "특허 동향 분석 보고서는 어떤 순서로 만드나요? 기술분류표를 먼저 짜고, 숫자를 세기 전에 노이즈부터 걸러냅", "item": "https://www.innoverium.com/blog/patent-trend-analysis-report-steps/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "특허 동향 분석 보고서는 어떤 순서로 만드나요?", "acceptedAnswer": {"@type": "Answer", "text": "범위·기술분류표 작성, 검색식과 DB 선택, 유효특허 선별, 정량분석, 핵심특허·공백기술 분석, R&D 시사점 정리의 여섯 단계로 만듭니다. 보고는 착수, 중간, 최종 세 번에 나눠 합니다."}}, {"@type": "Question", "name": "정부 R&D 기획서에 특허 동향을 꼭 넣어야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "국가연구개발혁신법 시행령 제8조 제1항은 사전 기획에 논문 또는 특허 등 연구개발 동향을 포함하도록 정합니다. 그래서 신규사업 기획보고서에는 대부분 특허 동향 장이 들어갑니다."}}, {"@type": "Question", "name": "정부 지원을 받아 특허 동향 분석을 할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "지식재산처와 한국특허전략개발원의 국가 R&D 특허동향 심층분석이 있습니다. 부처·전문기관이 공문으로 의뢰하며, 유형별로 8~18주, 지식재산처가 비용의 50%를 지원합니다."}}, {"@type": "Question", "name": "최근 연도의 출원 건수가 줄어든 것은 기술이 쇠퇴했다는 뜻인가요?", "acceptedAnswer": {"@type": "Answer", "text": "그렇게 읽으면 안 됩니다. 출원은 1년 6개월이 지나야 공개되므로 최근 약 2년 데이터는 덜 쌓인 상태입니다."}}, {"@type": "Question", "name": "검색은 어느 나라 특허를 대상으로 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "보통 한국, 미국, 일본, 유럽 특허청을 기본으로 하고 시장에 따라 중국을 더합니다. 피인용 지표는 미국 등록특허로 계산하는 경우가 많습니다."}}, {"@type": "Question", "name": "분석 기간은 얼마나 걸리나요?", "acceptedAnswer": {"@type": "Answer", "text": "정부 심층분석 기준으로 소형 과제는 8주, 사업 단위 기술군 분석은 18주입니다. 이 가운데 유효특허 선별에 가장 많은 시간이 듭니다."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<div class="util"><div class="in"><a href="/blog/">블로그</a><a href="/#contact">문의하기</a></div></div>
+<header class="hd"><div class="in"><a class="logo" href="/" aria-label="이노베리움 홈"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="#126BDA"/><path d="M9 27 L20 12 L31 27" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M20 30 C14 30 12 25 13 21 C17 21 20 24 20 30Z" fill="#7DDB8A"/><path d="M20 30 C26 30 28 25 27 21 C23 21 20 24 20 30Z" fill="#C6F0A8"/></svg><span><b>이노베리움</b><small>INNOVERIUM</small></span></a><nav class="gnb" id="gnb" aria-label="주메뉴"><ul><li class="d1"><a href="/about/">회사소개</a><ul class="d2"><li><a href="/about/">회사 개요</a></li><li><a href="/about/#projects">수행실적</a></li><li><a href="/about/#team">조직·인력</a></li><li><a href="/about/#location">오시는 길</a></li></ul></li><li class="d1"><a href="/business/policy/">정책 기획</a><ul class="d2"><li><a href="/business/policy/#scope">주요 업무</a></li><li><a href="/business/policy/#process">진행 순서</a></li><li><a href="/business/policy/#track">수행실적</a></li></ul></li><li class="d1"><a href="/business/rnd/">R&amp;D 기획</a><ul class="d2"><li><a href="/business/rnd/#scope">주요 업무</a></li><li><a href="/business/rnd/#process">진행 순서</a></li><li><a href="/business/rnd/#track">수행실적</a></li></ul></li><li class="d1"><a href="/business/analysis/">조사분석</a><ul class="d2"><li><a href="/business/analysis/#scope">주요 업무</a></li><li><a href="/business/analysis/#process">진행 순서</a></li><li><a href="/business/analysis/#track">수행실적</a></li><li><a href="/business/analysis/#related">연계 업무</a></li></ul></li><li class="d1"><a href="/research/">연구개발</a><ul class="d2"><li><a href="/research/#smart-farm">스마트팜</a></li><li><a href="/research/#develop">개발 내용</a></li><li><a href="/research/#patent">핵심 특허</a></li><li><a href="/research/#roadmap">상용화 로드맵</a></li></ul></li><li class="d1 on"><a href="/blog/" aria-current="page">알림마당</a><ul class="d2"><li><a href="/blog/">블로그</a></li><li><a href="/#contact">문의하기</a></li></ul></li></ul></nav><button class="menu-btn" aria-label="전체메뉴" aria-expanded="false" aria-controls="gnb" onclick="var h=document.querySelector('.hd');h.classList.toggle('open');this.setAttribute('aria-expanded',h.classList.contains('open'))"><i></i><i></i><i></i></button></div><div class="mega-bg"></div></header>
+<main class="post" id="main">
+<article>
+<div class="crumb"><a href="/">홈</a> › <a href="/blog/">블로그</a></div>
+<div class="kind">절차·방법</div>
+<h1>특허 동향 분석 보고서는 어떤 순서로 만드나요? 기술분류표를 먼저 짜고, 숫자를 세기 전에 노이즈부터 걸러냅니다</h1>
+<div class="meta"><time datetime="2026-12-15">2026년 12월 15일</time> · 5분 읽기 · 이노베리움</div>
+<p class="lead"><strong>순서는 여섯 단계입니다. 기술분류표로 범위를 정하고, 검색식으로 모은 특허에서 노이즈를 걸러낸 뒤, 정량분석과 핵심특허 분석을 거쳐 R&amp;D 방향으로 정리합니다.</strong></p>
+<div class="sum"><b>핵심 요약</b><ol><li>근거: 국가연구개발혁신법 시행령 제8조 제1항은 사전 기획에 논문 또는 특허 등 연구개발 동향을 넣도록 정합니다</li><li>순서: 범위·기술분류표, 검색식과 DB, 유효특허 선별, 정량분석, 핵심특허·공백기술, R&amp;D 시사점</li><li>주의: 출원 후 1년 6개월 동안은 공개되지 않아 최근 2년 출원 건수는 실제보다 적게 잡힙니다</li></ol></div>
+<h2>특허 동향 분석 보고서는 언제 필요해지나요?</h2>
+<p class="ans"><strong>정부 R&amp;D 사업이나 과제를 기획할 때, 연구 분야의 특허 동향을 기획서에 적어야 하는 시점에 필요해집니다.</strong></p>
+<p>국가연구개발혁신법 시행령 제8조 제1항은 중앙행정기관이 연구개발과제 발굴을 위한 사전 기획을 할 때 &#x27;논문 또는 특허 등 연구개발 동향&#x27;을 포함하도록 정합니다. 신규사업 기획보고서에 특허 장이 빠지지 않는 이유가 여기에 있습니다.</p>
+<p>지식재산처와 한국특허전략개발원은 이 수요를 받쳐 주는 &#x27;국가 R&amp;D 특허동향 심층분석&#x27;을 운영합니다. 부처·전문기관이 공문으로 의뢰하면 협력기관이 분석을 수행하고 결과보고서를 넘겨주는 방식이고, 지식재산처가 비용의 50%를 지원합니다.</p>
+<p>2026년에는 범위가 산업 쪽으로도 넓어졌습니다. 지식재산처는 7월 &#x27;특허 빅데이터 기반 산업혁신 지원사업&#x27;으로 AI, 우주, 바이오와 지역 산업 13개 과제를 골라 12월까지 분석하고 결과를 특허 빅데이터 포털에 공개하겠다고 밝혔습니다.</p>
+<div class="tbl"><table><caption>국가 R&amp;D 특허동향 심층분석 지원 유형(지식재산처 안내 기준)</caption><thead><tr><th>유형</th><th>대상</th><th>기간</th><th>과제단가</th></tr></thead><tbody><tr><td>A타입</td><td>사업기획(기술군 분석)</td><td>18주</td><td>6,000만원</td></tr><tr><td>B타입</td><td>과제기획(중대형 과제)</td><td>14주</td><td>4,400만원</td></tr><tr><td>C타입</td><td>과제기획(소형 과제)</td><td>8주</td><td>2,200만원</td></tr></tbody></table></div>
+<h2>전체 작업은 몇 단계로 나뉘나요?</h2>
+<p class="ans"><strong>범위 설정부터 시사점 도출까지 여섯 단계이고, 보고는 착수·중간·최종 세 번에 나눠 합니다.</strong></p>
+<p>2020년 공공 R&amp;D 특허기술동향조사 가이드라인은 기본 흐름을 착수회의, 중간보고, 최종보고로 나누고, 특허 DB 구축과 유효데이터 추출을 중간보고 단계에 넣습니다. 유형에 따라 단계는 더하거나 뺄 수 있습니다.</p>
+<p>실무에서 시간이 가장 많이 드는 구간은 3단계 선별입니다. 그래프는 하루면 그리지만, 수천 건 가운데 진짜 해당 기술인 특허를 가려내는 일은 몇 주가 걸립니다.</p>
+<div class="tbl"><table><caption>특허 동향 분석 보고서 작성 단계와 산출물</caption><thead><tr><th>단계</th><th>하는 일</th><th>산출물</th><th>보고 시점</th></tr></thead><tbody><tr><td>1. 범위·기술분류</td><td>대·중·소분류 기술분류표 작성, 분석 국가·기간 결정</td><td>기술분류표, 분석 범위 정의서</td><td>착수회의</td></tr><tr><td>2. 검색식·DB</td><td>키워드와 특허분류(IPC·CPC) 조합, 검색 DB 선택</td><td>분류별 검색식, 원시 데이터</td><td>착수~중간</td></tr><tr><td>3. 유효특허 선별</td><td>분류별 선별 기준으로 노이즈 제거, 분류 태깅</td><td>유효특허 DB</td><td>중간보고</td></tr><tr><td>4. 정량분석</td><td>연도·국가·출원인·세부기술별 집계, 성장단계 판단</td><td>특허 랜드스케이프 그래프</td><td>중간~최종</td></tr><tr><td>5. 핵심특허·공백기술</td><td>핵심특허 후보 선정과 자문, 목적·수단 매트릭스</td><td>핵심특허 목록, 공백영역 후보</td><td>최종보고</td></tr><tr><td>6. 시사점</td><td>연구 방향, 회피·선점 대상, 기획서 반영 문안</td><td>R&amp;D 시사점 장</td><td>최종보고</td></tr></tbody></table></div>
+<h2>분석 범위와 검색식은 어떻게 정하나요?</h2>
+<p class="ans"><strong>기획하려는 사업의 세부과제 구조를 그대로 본떠 기술분류표를 만들고, 소분류마다 검색식을 따로 씁니다.</strong></p>
+<p>기술분류표는 보고서의 뼈대입니다. 소분류를 기획 중인 세부과제와 맞춰 두면, 뒤에서 &#x27;이 과제 구간은 출원이 몰렸고 저 구간은 비었다&#x27;는 문장을 바로 쓸 수 있습니다. 분류를 너무 잘게 쪼개면 소분류당 특허가 수십 건에 그쳐 추세를 읽기 어렵습니다.</p>
+<p>분석 국가는 보통 한국, 미국, 일본, 유럽 특허청 네 곳으로 잡고, 중국은 시장과 경쟁 구도에 따라 넣습니다. 피인용 수를 쓰는 지표분석은 인용 정보가 잘 쌓인 미국 등록특허로 하는 경우가 많습니다.</p>
+<p>검색식은 키워드만으로 쓰면 다른 분야의 같은 단어를 끌어오고, 특허분류만으로 쓰면 새 기술을 놓칩니다. 두 가지를 AND·OR로 엮고, 검색 결과에서 표본을 뽑아 읽어 본 뒤 식을 고치는 과정을 여러 번 거칩니다.</p>
+<h2>노이즈 제거는 왜 별도 단계로 두나요?</h2>
+<p class="ans"><strong>검색 결과의 상당수가 해당 기술이 아닌 특허라서, 걸러내지 않으면 모든 그래프가 엉뚱한 시장을 보여 주기 때문입니다.</strong></p>
+<p>예를 들어 스마트팜 환경제어를 &#x27;센서&#x27;와 &#x27;온도&#x27; 같은 단어로 검색하면 가전과 자동차 특허가 섞여 들어옵니다. 소분류마다 &#x27;이 조건을 만족하면 포함, 이 경우는 제외&#x27;라는 선별 기준을 문장으로 적고, 그 기준에 따라 한 건씩 판단합니다.</p>
+<p>선별 기준과 결과 건수는 보고서 부록에 남깁니다. 검토위원이 숫자를 의심할 때 되짚을 수 있는 유일한 근거이고, 다음 해 같은 분석을 갱신할 때도 그대로 다시 씁니다.</p>
+<h2>정량분석에서는 무엇을 세나요?</h2>
+<p class="ans"><strong>연도별·국가별 출원 추이, 내·외국인 비중, 상위 출원인, 세부기술별 분포, 기술 성장단계를 셉니다.</strong></p>
+<p>가장 자주 틀리는 곳은 최근 연도입니다. 특허법 제64조에 따라 출원은 출원일(우선일)부터 1년 6개월이 지나야 공개되므로, 분석 시점 기준 최근 약 2년의 출원 건수는 실제보다 적게 잡힙니다. 그래프 끝이 꺾였다고 &#x27;최근 감소&#x27;라고 쓰면 안 되고, 그 구간을 미공개 구간으로 표시해야 합니다.</p>
+<p>성장단계는 구간별 출원 건수와 출원인 수를 함께 놓고 판단합니다. 가이드라인은 태동, 성장, 성숙, 쇠퇴, 회복의 다섯 단계를 씁니다. 출원인 수와 출원 건수가 함께 늘면 보통 성장기로 봅니다.</p>
+<div class="tbl"><table><caption>정량분석 항목과 보고서에서 답하는 질문</caption><thead><tr><th>분석 항목</th><th>답하는 질문</th><th>자주 쓰는 지표</th></tr></thead><tbody><tr><td>연도별 출원 추이</td><td>이 기술에 대한 관심이 늘고 있는가</td><td>연도별 출원 건수, 증가율</td></tr><tr><td>국가별·내외국인 비중</td><td>어느 나라가 주도하고, 한국 시장에 누가 들어오는가</td><td>국가별 점유율</td></tr><tr><td>상위 출원인</td><td>누가 권리를 쥐고 있는가</td><td>TOP 10~20 출원인, CR4, HHI</td></tr><tr><td>세부기술별 분포</td><td>기획 중인 세부과제 가운데 어디가 붐비고 어디가 비었는가</td><td>소분류별 건수, 증가율-점유율</td></tr><tr><td>질적 지표</td><td>건수 말고 영향력은 어느 쪽이 큰가</td><td>CPP, PII, TS, PFS</td></tr><tr><td>기술 성장단계</td><td>지금 들어가면 늦었는가</td><td>구간별 출원 건수 대비 출원인 수</td></tr></tbody></table></div>
+<h2>핵심특허와 공백기술은 어떤 기준으로 고르나요?</h2>
+<p class="ans"><strong>독립항 수, 패밀리 수, 등록·유지 여부, 피인용 수로 후보를 추리고, 해당 분야 연구자 자문으로 최종 확정합니다.</strong></p>
+<p>점수만으로 고른 핵심특허는 현장 연구자가 보기에 엉뚱한 경우가 있습니다. 후보를 줄인 뒤 자문회의에서 &#x27;실제로 이 특허를 피해 가야 하는가&#x27;를 묻는 절차를 둡니다. 2026년 2월 법률신문 기고에서도 개발자를 빼고 만든 특허 조사는 형식에 머문다고 지적했습니다.</p>
+<p>공백기술은 목적·수단 매트릭스에서 핵심특허가 없는 칸을 후보로 봅니다. 가이드라인은 빈칸을 바로 공백으로 판단하지 말고 기술성, 시장성, 경제성을 함께 보라고 적고 있습니다. 아무도 출원하지 않은 이유가 &#x27;시장이 없어서&#x27;일 수도 있기 때문입니다.</p>
+<h2>이노베리움은 특허 동향 분석을 어디에 써 왔나요?</h2>
+<p class="ans"><strong>기술 동향 분석과 핵심 특허 확보 전략 수립 과제를 수행했고, 신규 R&amp;D 사업 기획도 맡고 있습니다.</strong></p>
+<p>대전의 과학기술서비스 기업 이노베리움은 조사분석 업무로 기술·특허 동향 분석을 합니다. 2025년 한국에너지기술연구원의 바이오 항공유 생산 기술 동향 분석, 2026년 충북대학교기술지주의 스마트 에너지 IT 융복합 소재부품 핵심 특허 확보 전략 수립을 수행했습니다. 국립산림과학원과 국립수목원의 신규 R&amp;D 사업 기획 같은 사전기획 과제도 맡았습니다.</p>
+<h2>자주 묻는 질문</h2>
+<h3>특허 동향 분석 보고서는 어떤 순서로 만드나요?</h3><p>범위·기술분류표 작성, 검색식과 DB 선택, 유효특허 선별, 정량분석, 핵심특허·공백기술 분석, R&amp;D 시사점 정리의 여섯 단계로 만듭니다. 보고는 착수, 중간, 최종 세 번에 나눠 합니다.</p>
+<h3>정부 R&amp;D 기획서에 특허 동향을 꼭 넣어야 하나요?</h3><p>국가연구개발혁신법 시행령 제8조 제1항은 사전 기획에 논문 또는 특허 등 연구개발 동향을 포함하도록 정합니다. 그래서 신규사업 기획보고서에는 대부분 특허 동향 장이 들어갑니다.</p>
+<h3>정부 지원을 받아 특허 동향 분석을 할 수 있나요?</h3><p>지식재산처와 한국특허전략개발원의 국가 R&amp;D 특허동향 심층분석이 있습니다. 부처·전문기관이 공문으로 의뢰하며, 유형별로 8~18주, 지식재산처가 비용의 50%를 지원합니다.</p>
+<h3>최근 연도의 출원 건수가 줄어든 것은 기술이 쇠퇴했다는 뜻인가요?</h3><p>그렇게 읽으면 안 됩니다. 출원은 1년 6개월이 지나야 공개되므로 최근 약 2년 데이터는 덜 쌓인 상태입니다.</p>
+<h3>검색은 어느 나라 특허를 대상으로 하나요?</h3><p>보통 한국, 미국, 일본, 유럽 특허청을 기본으로 하고 시장에 따라 중국을 더합니다. 피인용 지표는 미국 등록특허로 계산하는 경우가 많습니다.</p>
+<h3>분석 기간은 얼마나 걸리나요?</h3><p>정부 심층분석 기준으로 소형 과제는 8주, 사업 단위 기술군 분석은 18주입니다. 이 가운데 유효특허 선별에 가장 많은 시간이 듭니다.</p>
+<h2>참고 자료</h2><ul class="src">
+<li><a href="https://kipo.go.kr/ko/kpoContentView.do?menuCd=SCD0200321" rel="noopener" target="_blank">국가 R&amp;D 특허동향 심층분석</a> · 지식재산처 · 2026</li>
+<li><a href="https://www.nepla.ai/law/%EA%B5%AD%EA%B0%80%EC%97%B0%EA%B5%AC%EA%B0%9C%EB%B0%9C%ED%98%81%EC%8B%A0%EB%B2%95-%EC%8B%9C%ED%96%89%EB%A0%B9" rel="noopener" target="_blank">국가연구개발혁신법 시행령 제8조(연구개발과제 발굴을 위한 사전 기획 등)</a> · 법령(국가연구개발혁신법 시행령) · 2026</li>
+<li><a href="https://biz.kista.re.kr/patentmap/downfiles/banner/2020%20%EA%B3%B5%EA%B3%B5RnD%20%ED%8A%B9%ED%97%88%EA%B8%B0%EC%88%A0%EB%8F%99%ED%96%A5%EC%A1%B0%EC%82%AC%20%EA%B0%80%EC%9D%B4%EB%93%9C%EB%9D%BC%EC%9D%B8(%EC%B5%9C%EC%A2%85).pdf" rel="noopener" target="_blank">2020 공공 R&amp;D 특허기술동향조사 가이드라인</a> · 한국특허전략개발원 · 2020</li>
+<li><a href="https://www.easylaw.go.kr/CSA/template/hwp/csm/724/2-3-1-25/parsed/content.view.html" rel="noopener" target="_blank">출원공개(특허법 제64조)</a> · 찾기쉬운 생활법령정보(법제처) · 2026</li>
+<li><a href="https://biz.heraldcorp.com/article/10799384" rel="noopener" target="_blank">13 R&amp;D projects in AI, space and biotech to undergo patent analysis</a> · 헤럴드경제(지식재산처 발표 보도) · 2026-07-06</li>
+<li><a href="https://www.lawtimes.co.kr/news/articleViewAmp.html?idxno=216812" rel="noopener" target="_blank">특허 동향 조사는 왜 형식에 머무는가</a> · 법률신문 · 2026-02-28</li>
+</ul>
+<div class="cta"><p>이노베리움에 R&D 기획·컨설팅을 문의하려면</p><a class="mail" href="mailto:innoverium@gmail.com">innoverium@gmail.com</a></div>
+<div class="tags">#특허동향분석 #특허기술동향조사 #특허분석 #검색식 #유효특허 #핵심특허 #공백기술 #사전기획 #R&amp;D기획 #지식재산처</div>
+<nav class="more"><h2>다른 글</h2><a href="/blog/what-is-technology-roadmap-trm/">TRM(기술로드맵)이란 무엇이고 어떻게 활용하나요? 시장·제품·기술을 한 시간축에 놓고 개발 순서를 정하는 지도입니다</a><a href="/blog/regional-data-industry-strategy/">지역 데이터 산업 육성 전략에는 무엇이 들어가야 하나요? 현황 진단, 국가 계획 정합성, 5대 과제, 성과지표입니다</a><a href="/blog/forest-carbon-rnd-policy-q4-2026/">이번 분기 산림·탄소중립 분야 R&amp;D 정책 변화는 무엇인가요? 예산은 재난 대응으로, 탄소 연구는 검증 가능한 감축실적으로 옮겨 갔습니다</a><a href="/blog/space-industry-investment-zone-site-analysis/">우주산업 투자진흥지구 입지분석에서는 무엇을 보나요? 법정 요건, 클러스터 역할, 기업 투자 의향을 한 표로 맞춥니다</a></nav>
+</article>
+</main>
+<footer class="ft"><div class="in"><div class="ft-top"><ul class="ft-links"><li><a href="/about/">회사소개</a></li><li><a href="/about/#location">오시는 길</a></li><li><a href="/blog/feed.xml">RSS</a></li><li><a href="/#contact">문의하기</a></li></ul><label class="ft-sel"><span class="skip">사업분야 바로가기</span><select onchange="if(this.value)location.href=this.value"><option value="">사업분야 바로가기</option><option value="/about/">회사소개</option><option value="/business/policy/">정책 기획</option><option value="/business/rnd/">R&amp;D 기획</option><option value="/business/analysis/">조사분석</option><option value="/research/">연구개발</option><option value="/blog/">알림마당</option></select></label></div><div class="ft-brand"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="#126BDA"/><path d="M9 27 L20 12 L31 27" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M20 30 C14 30 12 25 13 21 C17 21 20 24 20 30Z" fill="#7DDB8A"/><path d="M20 30 C26 30 28 25 27 21 C23 21 20 24 20 30Z" fill="#C6F0A8"/></svg><b>이노베리움</b></div><address>대전광역시 유성구 은구비남로33번길 13-8, 304호 · 대표이사 한진아 · 사업자등록번호 416-88-03156<br>문의 <a href="mailto:innoverium@gmail.com">innoverium@gmail.com</a></address><p class="copy">Copyright © 2026 이노베리움 주식회사. All Rights Reserved.</p></div></footer>
+</body>
+</html>

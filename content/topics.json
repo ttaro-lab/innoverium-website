@@ -222,8 +222,8 @@
    "type": "howto",
    "question": "특허 동향 분석 보고서는 어떤 순서로 만드나요?",
    "area": "기술·특허 분석",
-   "status": "pending",
-   "post": null
+   "status": "done",
+   "post": "patent-trend-analysis-report-steps"
   },
   {
    "id": "t25",
