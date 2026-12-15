@@ -230,8 +230,8 @@
    "type": "define",
    "question": "그린바이오 소재는 식품·화장품에 어떻게 쓰이나요?",
    "area": "그린바이오",
-   "status": "pending",
-   "post": null
+   "status": "done",
+   "post": "green-bio-materials-food-cosmetics"
   },
   {
    "id": "t26",
