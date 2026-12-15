@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRM(기술로드맵)이란 무엇이고 어떻게 활용하나요? 시장·제품·기술을 한 시간축에 놓고 개발 순서를 정하는 지도입니다</title>
+<meta name="description" content="TRM(기술로드맵)의 정의와 구성, 국가전략기술 임무중심 로드맵·산업기술로드맵·중소기업 전략기술로드맵의 차이, 작성 순서, 공공 R&amp;D 사전기획과 본기획에서 쓰는 방법을 정리했습니다.">
+<link rel="canonical" href="https://www.innoverium.com/blog/what-is-technology-roadmap-trm/">
+<link rel="alternate" type="application/rss+xml" title="이노베리움 블로그" href="https://www.innoverium.com/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TRM(기술로드맵)이란 무엇이고 어떻게 활용하나요? 시장·제품·기술을 한 시간축에 놓고 개발 순서를 정하는 지도입니다">
+<meta property="og:description" content="TRM(기술로드맵)의 정의와 구성, 국가전략기술 임무중심 로드맵·산업기술로드맵·중소기업 전략기술로드맵의 차이, 작성 순서, 공공 R&amp;D 사전기획과 본기획에서 쓰는 방법을 정리했습니다.">
+<meta property="og:url" content="https://www.innoverium.com/blog/what-is-technology-roadmap-trm/">
+<meta property="og:site_name" content="이노베리움">
+<meta property="og:locale" content="ko_KR">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+main.post{max-width:820px;margin:0 auto;padding:52px 24px 88px}
+.cta{border-radius:20px}.tbl table{border-radius:12px}
+.kind{font-family:var(--head);font-size:.74rem;letter-spacing:.12em;color:var(--blue);text-transform:uppercase}
+main.post h1{font-family:var(--head);font-size:clamp(1.7rem,4vw,2.35rem);line-height:1.4;margin:10px 0 14px;font-weight:700;text-wrap:balance}
+.meta{font-size:.86rem;color:var(--mute);margin-bottom:28px}
+.lead{font-size:1.12rem;margin-bottom:24px}
+.lead strong,.ans strong{background:linear-gradient(transparent 64%,rgba(18,107,218,.16) 64%);font-weight:600}
+.sum{border-top:2px solid var(--navy);border-bottom:1px solid var(--line);padding:16px 0 14px;margin:28px 0 8px}
+.sum b{display:block;font-family:var(--head);font-size:.72rem;letter-spacing:.12em;color:var(--blue);margin-bottom:6px}
+.sum ol{padding-left:20px}.sum li{margin:2px 0}
+main.post h2{font-family:var(--head);font-size:1.38rem;margin:48px 0 12px;line-height:1.5;text-wrap:balance}
+main.post h3{font-size:1.04rem;margin:26px 0 6px}
+main.post p{margin:0 0 14px}
+ul.list{margin:0 0 16px 20px}
+.tbl{overflow-x:auto;margin:14px 0 22px}
+.tbl table{border-collapse:collapse;width:100%;min-width:460px;font-size:.93rem}
+.tbl caption{caption-side:top;text-align:left;color:var(--mute);font-size:.82rem;padding-bottom:6px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+.tbl th{background:var(--sky);font-weight:600}
+.src{font-size:.9rem;color:var(--mute)}.src li{margin:4px 0 4px 18px}
+.src a{color:var(--blue)}
+.cta{margin:48px 0 0;padding:24px 26px;background:var(--navy);color:#fff}
+.cta p{color:#C9D4E6;margin-bottom:6px}
+.cta .mail{font-family:var(--head);color:#fff;font-size:1.05rem}
+.tags{margin-top:26px;font-size:.85rem;color:var(--mute)}
+.more{margin-top:48px;border-top:1px solid var(--navy);padding-top:20px}
+.more h2{margin-top:0!important;font-size:1.05rem!important}
+.more a{display:block;text-decoration:none;padding:9px 0;border-bottom:1px solid var(--line)}
+.more a:hover{color:var(--blue)}
+.posts{list-style:none;border-top:1px solid var(--navy);margin-top:20px}
+.posts li{border-bottom:1px solid var(--line);padding:22px 0}
+.posts a{text-decoration:none;font-size:1.16rem;font-weight:600;line-height:1.5;display:block;margin:4px 0 6px}
+.posts a:hover{color:var(--blue)}
+.posts p{color:var(--text-2);font-size:.95rem;margin:0}
+.posts time{font-family:var(--head);font-size:.78rem;color:var(--mute);margin-left:8px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://www.innoverium.com/#org", "name": "이노베리움", "alternateName": "INNOVERIUM", "legalName": "이노베리움 주식회사", "url": "https://www.innoverium.com/", "email": "innoverium@gmail.com", "foundingDate": "2025", "founder": {"@type": "Person", "name": "한진아"}, "description": "이노베리움은 정책 기획, R&D 기획, 조사분석을 수행하고 스마트팜 기술을 연구개발하는 대전의 전문 과학기술서비스 기업입니다.", "address": {"@type": "PostalAddress", "addressCountry": "KR", "addressRegion": "대전광역시", "addressLocality": "대전광역시 유성구", "streetAddress": "대전광역시 유성구 은구비남로33번길 13-8, 304호"}, "taxID": "416-88-03156", "knowsAbout": ["스마트 농업", "산림·수목원 R&D", "에너지·수소·바이오 항공유", "우주산업 입지", "데이터·AI 산업육성", "피지컬 AI", "그린바이오 소재(식품·화장품)", "스마트팜", "기술사업화·실증"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "@id": "https://www.innoverium.com/blog/what-is-technology-roadmap-trm/#post", "mainEntityOfPage": "https://www.innoverium.com/blog/what-is-technology-roadmap-trm/", "headline": "TRM(기술로드맵)이란 무엇이고 어떻게 활용하나요? 시장·제품·기술을 한 시간축에 놓고 개발 순서를 정하는 지도입니다", "description": "TRM(기술로드맵)의 정의와 구성, 국가전략기술 임무중심 로드맵·산업기술로드맵·중소기업 전략기술로드맵의 차이, 작성 순서, 공공 R&D 사전기획과 본기획에서 쓰는 방법을 정리했습니다.", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "inLanguage": "ko-KR", "author": {"@id": "https://www.innoverium.com/#org"}, "publisher": {"@id": "https://www.innoverium.com/#org"}, "keywords": "TRM, 기술로드맵, 산업기술로드맵, 국가전략기술, 전략기술로드맵, R&D기획, 사전기획, 본기획, 스마트제조, 특허분석", "citation": ["https://www.korea.kr/news/policyNewsView.do?newsId=148925474", "https://www.motir.go.kr/kor/article/ATCL449580de4/14/view?pageIndex=35", "https://www.korea.kr/news/policyNewsView.do?newsId=148974541", "https://www.heraldk.com/article/2026061513000675627"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://www.innoverium.com/"}, {"@type": "ListItem", "position": 2, "name": "블로그", "item": "https://www.innoverium.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "TRM(기술로드맵)이란 무엇이고 어떻게 활용하나요? 시장·제품·기술을 한 시간축에 놓고 개발 순서를 정하는 ", "item": "https://www.innoverium.com/blog/what-is-technology-roadmap-trm/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "TRM(기술로드맵)이란 무엇이고 어떻게 활용하나요?", "acceptedAnswer": {"@type": "Answer", "text": "TRM은 시장 수요, 제품 목표, 필요 기술, 개발 시점을 한 시간축에 연결한 기술기획 도구입니다. 공공 R&D에서는 사전기획의 기술 범위 설정과 본기획의 세부과제·연차 목표 설정에 씁니다."}}, {"@type": "Question", "name": "TRM은 무엇의 약자인가요?", "acceptedAnswer": {"@type": "Answer", "text": "Technology Roadmap의 약자로, 우리말로는 기술로드맵 또는 기술 로드맵이라고 씁니다. 산업기술로드맵처럼 앞에 대상 범위를 붙여 부르기도 합니다."}}, {"@type": "Question", "name": "기술로드맵은 보통 몇 년을 내다보나요?", "acceptedAnswer": {"@type": "Answer", "text": "산업기술로드맵은 최대 10년을 대상으로 하고, 국가전략기술 임무중심 로드맵은 2030년을 임무 달성 시점으로 잡았습니다. 기업 제품 로드맵은 3~5년으로 더 짧게 잡는 경우가 많습니다."}}, {"@type": "Question", "name": "중소기업도 정부 기술로드맵을 써야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "중소기업 R&D 지원사업은 전략기술로드맵의 전략품목과 연결해 운영되는 경우가 있어, 자사 기술이 어느 품목에 해당하는지 확인해 두면 과제 제안에 도움이 됩니다. 2026년에는 스마트제조 분야 로드맵이 자동화·연결화·정보화·지능화 네 분야로 정리되고 있습니다."}}, {"@type": "Question", "name": "기술로드맵과 R&D 전략계획은 어떻게 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "기술로드맵은 기술 개발 순서와 시점을 그린 도구이고, 전략계획은 기관의 비전, 추진 과제, 예산, 성과관리 체계까지 정한 문서입니다. 전략계획 안에 로드맵이 한 장으로 들어가는 경우가 많습니다."}}, {"@type": "Question", "name": "로드맵은 얼마나 자주 고쳐야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "정해진 법정 주기는 없지만 정부 계획과 예산이 1년 단위로 움직이므로 연 1회 점검을 기본으로 둡니다. 큰 정책 발표나 기술 변화가 있으면 그때 수시로 고칩니다."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<div class="util"><div class="in"><a href="/blog/">블로그</a><a href="/#contact">문의하기</a></div></div>
+<header class="hd"><div class="in"><a class="logo" href="/" aria-label="이노베리움 홈"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="#126BDA"/><path d="M9 27 L20 12 L31 27" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M20 30 C14 30 12 25 13 21 C17 21 20 24 20 30Z" fill="#7DDB8A"/><path d="M20 30 C26 30 28 25 27 21 C23 21 20 24 20 30Z" fill="#C6F0A8"/></svg><span><b>이노베리움</b><small>INNOVERIUM</small></span></a><nav class="gnb" id="gnb" aria-label="주메뉴"><ul><li class="d1"><a href="/about/">회사소개</a><ul class="d2"><li><a href="/about/">회사 개요</a></li><li><a href="/about/#projects">수행실적</a></li><li><a href="/about/#team">조직·인력</a></li><li><a href="/about/#location">오시는 길</a></li></ul></li><li class="d1"><a href="/business/policy/">정책 기획</a><ul class="d2"><li><a href="/business/policy/#scope">주요 업무</a></li><li><a href="/business/policy/#process">진행 순서</a></li><li><a href="/business/policy/#track">수행실적</a></li></ul></li><li class="d1"><a href="/business/rnd/">R&amp;D 기획</a><ul class="d2"><li><a href="/business/rnd/#scope">주요 업무</a></li><li><a href="/business/rnd/#process">진행 순서</a></li><li><a href="/business/rnd/#track">수행실적</a></li></ul></li><li class="d1"><a href="/business/analysis/">조사분석</a><ul class="d2"><li><a href="/business/analysis/#scope">주요 업무</a></li><li><a href="/business/analysis/#process">진행 순서</a></li><li><a href="/business/analysis/#track">수행실적</a></li><li><a href="/business/analysis/#related">연계 업무</a></li></ul></li><li class="d1"><a href="/research/">연구개발</a><ul class="d2"><li><a href="/research/#smart-farm">스마트팜</a></li><li><a href="/research/#develop">개발 내용</a></li><li><a href="/research/#patent">핵심 특허</a></li><li><a href="/research/#roadmap">상용화 로드맵</a></li></ul></li><li class="d1 on"><a href="/blog/" aria-current="page">알림마당</a><ul class="d2"><li><a href="/blog/">블로그</a></li><li><a href="/#contact">문의하기</a></li></ul></li></ul></nav><button class="menu-btn" aria-label="전체메뉴" aria-expanded="false" aria-controls="gnb" onclick="var h=document.querySelector('.hd');h.classList.toggle('open');this.setAttribute('aria-expanded',h.classList.contains('open'))"><i></i><i></i><i></i></button></div><div class="mega-bg"></div></header>
+<main class="post" id="main">
+<article>
+<div class="crumb"><a href="/">홈</a> › <a href="/blog/">블로그</a></div>
+<div class="kind">용어 정리</div>
+<h1>TRM(기술로드맵)이란 무엇이고 어떻게 활용하나요? 시장·제품·기술을 한 시간축에 놓고 개발 순서를 정하는 지도입니다</h1>
+<div class="meta"><time datetime="2026-12-14">2026년 12월 14일</time> · 6분 읽기 · 이노베리움</div>
+<p class="lead"><strong>TRM(기술로드맵)은 앞으로의 시장 수요에서 필요한 제품과 기술을 거꾸로 찾아, 무엇을 언제까지 개발할지 한 장의 시간축 위에 연결한 기술기획 도구입니다.</strong></p>
+<div class="sum"><b>핵심 요약</b><ol><li>정의: 시장 수요, 제품·기능 목표, 필요 기술, 개발 시점을 층으로 나눠 한 시간축에 이은 기획 문서</li><li>종류: 기업 로드맵, 산업기술로드맵, 국가전략기술 임무중심 로드맵, 중소기업 전략기술로드맵</li><li>활용: 사전기획의 기술 범위 설정, 본기획의 세부과제·연차 목표, 정부 R&amp;D 지원 품목 선정</li></ol></div>
+<h2>TRM은 정확히 무엇을 그린 문서인가요?</h2>
+<p class="ans"><strong>시장, 제품, 기술 세 층을 같은 연도 축 위에 놓고, 층 사이를 화살표로 이은 그림과 그 설명서입니다.</strong></p>
+<p>산업통상부는 산업기술로드맵을 &#x27;미래 시장 예측을 바탕으로 개발해야 할 기술과 제품을 예측하고 최선의 기술 대안을 고르는 기술기획 방법&#x27;으로 설명합니다. 대상 기간은 최대 10년입니다.</p>
+<p>그림으로 보면 가로축은 연도이고, 세로로 층이 쌓입니다. 맨 위에 시장과 정책 동인이, 가운데에 제품이나 기능 목표가, 아래에 그 목표를 받치는 요소기술이 놓입니다. 연구 인력, 장비, 데이터 같은 자원 층을 하나 더 두기도 합니다.</p>
+<p>읽는 방향은 위에서 아래입니다. &#x27;2030년에 이 성능의 제품이 팔린다면 2028년까지 어떤 기술이 이 수준에 와 있어야 하는가&#x27;를 묻는 문서라서, 기술 목록만 연도별로 적은 표와는 쓰임이 다릅니다.</p>
+<div class="tbl"><table><caption>TRM을 이루는 층과 각 층에 적는 내용</caption><thead><tr><th>층</th><th>적는 내용</th><th>근거 자료 예시</th></tr></thead><tbody><tr><td>시장·정책</td><td>수요 변화, 규제, 정부 계획의 목표 시점</td><td>통계, 정부 기본계획, 수요조사</td></tr><tr><td>제품·기능</td><td>언제 어떤 성능의 제품·서비스가 필요한지</td><td>목표 사양표, 경쟁 제품 비교</td></tr><tr><td>기술</td><td>요소기술, 현재 수준과 목표 수준, 확보 경로</td><td>특허·논문 동향, 기술수준 평가</td></tr><tr><td>자원</td><td>인력, 장비, 데이터, 예산, 협력 기관</td><td>기관 보유 현황, 예산 계획</td></tr><tr><td>시간축</td><td>연차별 마일스톤과 갱신 시점</td><td>사업 기간, 평가 일정</td></tr></tbody></table></div>
+<h2>정부가 만드는 기술로드맵에는 어떤 것이 있나요?</h2>
+<p class="ans"><strong>국가 단위 전략기술 로드맵, 부처별 산업기술로드맵, 중소기업용 전략기술로드맵이 대표적입니다.</strong></p>
+<p>과학기술정보통신부는 2023년 8월과 10월, 2024년 2월 세 차례에 걸쳐 12대 국가전략기술의 임무중심 전략로드맵을 완성했습니다. 분야마다 2030년까지 달성할 임무를 정하고, 임무에 필요한 중점기술과 투자 방향을 붙인 형식입니다. 예를 들어 첨단로봇·제조 분야는 위치추정 오차 10cm 이내 같은 성능 목표를 임무에 적었습니다.</p>
+<p>중소벤처기업부는 중소기업 R&amp;D 품목을 고르는 데 쓰는 전략기술로드맵을 운영합니다. 2026년 6월에는 지식재산처와 &#x27;2026 스마트제조 전략기술로드맵&#x27;에 착수하면서 특허 빅데이터 분석을 결합한다고 발표했습니다. 같은 발표에서 2025년에는 7대 전략분야에서 49개 전략품목을 도출했다고 밝혔습니다.</p>
+<div class="tbl"><table><caption>정부 기술로드맵 비교</caption><thead><tr><th>구분</th><th>수립 주체</th><th>단위</th><th>주로 쓰이는 곳</th></tr></thead><tbody><tr><td>국가전략기술 임무중심 전략로드맵</td><td>과학기술정보통신부(국가과학기술자문회의)</td><td>12대 분야, 2030년 임무</td><td>국가전략기술 프로젝트 선정, 중점 투자 방향</td></tr><tr><td>산업기술로드맵</td><td>산업통상부, 전문기관</td><td>산업 분야별, 최대 10년</td><td>산업기술 R&amp;D 투자 방향, 과제 기획</td></tr><tr><td>중소기업 전략기술로드맵</td><td>중소벤처기업부, 중소기업기술정보진흥원</td><td>전략분야별 전략품목</td><td>중소기업 R&amp;D 품목 선정, 기업 기술전략</td></tr><tr><td>기관·기업 자체 로드맵</td><td>연구기관, 대학, 기업</td><td>기관 임무나 제품군</td><td>중장기 연구계획, 신규사업 기획</td></tr></tbody></table></div>
+<h2>2026년 하반기에 로드맵 관련해 바뀐 점은 무엇인가요?</h2>
+<p class="ans"><strong>스마트제조 쪽에서 로드맵 범위를 새 산업분류 기준으로 넓히고, 실증과 지원사업 우대로 잇겠다는 방향이 나왔습니다.</strong></p>
+<p>중소벤처기업부는 2026년 10월 29일 중소 제조현장 피지컬 AI 확산 방안을 내며 스마트제조 전략기술로드맵으로 기술개발과 투자 방향을 제시하겠다고 밝혔습니다. 기준은 2026년 7월 고시된 스마트제조기술산업 특수분류이고, 분야는 자동화, 연결화, 정보화, 지능화 네 가지입니다.</p>
+<p>같은 발표에는 개발한 기술을 실제 생산환경에서 실증하고, 우수 기술공급기업을 스마트제조 전문기업으로 지정해 2030년까지 500개사를 확보한다는 계획도 들어 있습니다. 로드맵 품목이 지원사업 참여와 실증 기회로 이어지는 구조라서, 해당 분야 기업은 로드맵 품목과 자사 기술의 겹침을 먼저 확인할 만합니다.</p>
+<h2>기술로드맵은 어떤 순서로 만드나요?</h2>
+<p class="ans"><strong>범위와 목표 시점을 정하고, 시장 동인에서 제품 목표, 필요 기술, 일정 순으로 내려가며 채웁니다.</strong></p>
+<p>출발점은 질문의 범위입니다. 어느 분야를, 누구의 관점에서, 몇 년 뒤까지 볼지를 먼저 고정해야 이후 워크숍에서 논의가 흩어지지 않습니다. 영국 케임브리지대 제조연구소가 정리한 T-Plan처럼 하루짜리 워크숍 몇 차례로 초안을 내는 방식도 공공 기획에서 자주 씁니다.</p>
+<p>기술 층을 채울 때는 특허·논문 데이터로 현재 수준과 주요 출원 국가를 확인하고, 전문가 설문으로 목표 수준과 확보 시점을 정합니다. 마지막으로 층 사이의 연결을 검토해, 아무 제품 목표와도 이어지지 않는 기술은 덜어 냅니다.</p>
+<div class="tbl"><table><caption>기술로드맵 작성 단계</caption><thead><tr><th>단계</th><th>할 일</th><th>산출물</th></tr></thead><tbody><tr><td>1. 범위 설정</td><td>대상 분야, 관점(국가·기관·기업), 목표 연도 확정</td><td>작성 범위 정의서</td></tr><tr><td>2. 시장·정책 동인</td><td>수요 변화, 정부 계획, 규제 일정 정리</td><td>동인 목록과 시점</td></tr><tr><td>3. 제품·기능 목표</td><td>목표 시점별 필요한 제품·서비스와 성능 정의</td><td>목표 사양표</td></tr><tr><td>4. 기술 진단</td><td>특허·논문 분석, 기술수준과 격차 평가</td><td>요소기술 목록, 수준 평가표</td></tr><tr><td>5. 연결과 우선순위</td><td>층 간 연결 검토, 확보 방식(자체·공동·도입) 결정</td><td>로드맵 그림, 중점기술</td></tr><tr><td>6. 일정과 갱신</td><td>연차 마일스톤, 성과지표, 갱신 주기 설정</td><td>실행 계획, 갱신 규칙</td></tr></tbody></table></div>
+<h2>공공 R&amp;D 기획에서는 TRM을 어디에 쓰나요?</h2>
+<p class="ans"><strong>사전기획에서는 기술 후보를 거르는 틀로, 본기획에서는 세부과제와 연차 목표의 근거로 씁니다.</strong></p>
+<p>사전기획 단계의 TRM은 거칠어도 됩니다. 정책 목표와 시장 동인에서 출발해 후보 기술을 모으고, 이미 다른 부처 사업이 다루는 기술은 표시해 중복을 피합니다. 이 단계의 결과가 기획요소, 곧 신규사업이 다룰 기술 범위가 됩니다.</p>
+<p>본기획에서는 같은 그림이 더 촘촘해집니다. 중점기술마다 현재 수준과 목표 수준을 수치로 적고, 이를 연차별 세부과제와 성과지표로 쪼갭니다. 로드맵의 마일스톤과 성과지표가 같은 숫자를 쓰고 있어야 중간평가 때 설명이 맞아떨어집니다.</p>
+<p>기업은 정부 로드맵을 반대 방향에서 씁니다. 자사 기술이 어느 전략품목에 들어가는지 확인하고, 과제 제안서의 필요성 항목에 해당 로드맵의 목표 시점을 근거로 적습니다.</p>
+<h2>이노베리움은 기술로드맵과 맞닿은 일을 어떻게 해 왔나요?</h2>
+<p class="ans"><strong>신규 R&amp;D 사업의 사전기획·기획요소 도출과 기술·특허 분석, 기관 R&amp;D 전략계획 과제를 수행했습니다.</strong></p>
+<p>이노베리움은 대전의 과학기술서비스 기업으로, 신규 R&amp;D 사업 사전기획·본기획과 기술·특허 동향 분석을 합니다. 2025년에는 국립산림과학원의 산림부문 탄소중립 기반구축 신규 R&amp;D 사업 기획과 국립수목원 고유 R&amp;D 신규사업 기획요소 도출을 맡았습니다.</p>
+<p>2026년에는 충북대학교기술지주의 스마트 에너지 IT 융복합 소재부품 핵심 특허 확보 전략 수립, 국립수목원 R&amp;D 전략계획 수립을 위한 성과관리 체계 재정립 연구를 수행했습니다. 로드맵의 기술 층을 채우는 특허 분석과, 마일스톤을 성과지표로 잇는 작업이 이 과제들에 들어 있습니다.</p>
+<h2>만들어 놓고 쓰지 않는 로드맵은 왜 생기나요?</h2>
+<p class="ans"><strong>시장 층이 비어 있거나, 성과지표와 끊겨 있거나, 갱신 규칙이 없을 때 그렇게 됩니다.</strong></p>
+<p>흔한 경우는 기술 층만 두꺼운 로드맵입니다. 전문가가 알고 있는 기술을 연도별로 나열하면 그림은 금방 채워지지만, 왜 그 순서인지 설명할 수 없어 예산 협의에서 힘을 잃습니다.</p>
+<p>갱신도 문제입니다. 국가전략기술 로드맵이 2030년 임무를 내걸었더라도 기술 수준과 정부 계획은 해마다 움직입니다. 처음 만들 때 &#x27;매년 몇 월에 누가 어떤 자료로 고친다&#x27;를 정해 두면, 로드맵이 다음 해 사업계획서에 그대로 인용되는 문서로 남습니다.</p>
+<h2>자주 묻는 질문</h2>
+<h3>TRM(기술로드맵)이란 무엇이고 어떻게 활용하나요?</h3><p>TRM은 시장 수요, 제품 목표, 필요 기술, 개발 시점을 한 시간축에 연결한 기술기획 도구입니다. 공공 R&amp;D에서는 사전기획의 기술 범위 설정과 본기획의 세부과제·연차 목표 설정에 씁니다.</p>
+<h3>TRM은 무엇의 약자인가요?</h3><p>Technology Roadmap의 약자로, 우리말로는 기술로드맵 또는 기술 로드맵이라고 씁니다. 산업기술로드맵처럼 앞에 대상 범위를 붙여 부르기도 합니다.</p>
+<h3>기술로드맵은 보통 몇 년을 내다보나요?</h3><p>산업기술로드맵은 최대 10년을 대상으로 하고, 국가전략기술 임무중심 로드맵은 2030년을 임무 달성 시점으로 잡았습니다. 기업 제품 로드맵은 3~5년으로 더 짧게 잡는 경우가 많습니다.</p>
+<h3>중소기업도 정부 기술로드맵을 써야 하나요?</h3><p>중소기업 R&amp;D 지원사업은 전략기술로드맵의 전략품목과 연결해 운영되는 경우가 있어, 자사 기술이 어느 품목에 해당하는지 확인해 두면 과제 제안에 도움이 됩니다. 2026년에는 스마트제조 분야 로드맵이 자동화·연결화·정보화·지능화 네 분야로 정리되고 있습니다.</p>
+<h3>기술로드맵과 R&amp;D 전략계획은 어떻게 다른가요?</h3><p>기술로드맵은 기술 개발 순서와 시점을 그린 도구이고, 전략계획은 기관의 비전, 추진 과제, 예산, 성과관리 체계까지 정한 문서입니다. 전략계획 안에 로드맵이 한 장으로 들어가는 경우가 많습니다.</p>
+<h3>로드맵은 얼마나 자주 고쳐야 하나요?</h3><p>정해진 법정 주기는 없지만 정부 계획과 예산이 1년 단위로 움직이므로 연 1회 점검을 기본으로 둡니다. 큰 정책 발표나 기술 변화가 있으면 그때 수시로 고칩니다.</p>
+<h2>참고 자료</h2><ul class="src">
+<li><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148925474" rel="noopener" target="_blank">세계 최고 &#x27;소형모듈원자로&#x27; 상용화…12대 국가전략기술 로드맵 완성·핵심 프로젝트 선정</a> · 과학기술정보통신부(대한민국 정책브리핑) · 2024-02-01</li>
+<li><a href="https://www.motir.go.kr/kor/article/ATCL449580de4/14/view?pageIndex=35" rel="noopener" target="_blank">산업기술로드맵(INDUSTRIAL TECHNOLOGY ROADMAP) 로봇</a> · 산업통상부 · 2014-03-12</li>
+<li><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148974541" rel="noopener" target="_blank">중소 제조현장에 피지컬 AI 확산…2030년까지 5조 원 이상 투입</a> · 중소벤처기업부(대한민국 정책브리핑) · 2026-10-29</li>
+<li><a href="https://www.heraldk.com/article/2026061513000675627" rel="noopener" target="_blank">특허 빅데이터로 미래 제조 찾는다…스마트제조 로드맵 착수</a> · 헤럴드경제(중소벤처기업부·지식재산처 발표 보도) · 2026-06-15</li>
+</ul>
+<div class="cta"><p>이노베리움에 R&D 기획·컨설팅을 문의하려면</p><a class="mail" href="mailto:innoverium@gmail.com">innoverium@gmail.com</a></div>
+<div class="tags">#TRM #기술로드맵 #산업기술로드맵 #국가전략기술 #전략기술로드맵 #R&amp;D기획 #사전기획 #본기획 #스마트제조 #특허분석</div>
+<nav class="more"><h2>다른 글</h2><a href="/blog/patent-trend-analysis-report-steps/">특허 동향 분석 보고서는 어떤 순서로 만드나요? 기술분류표를 먼저 짜고, 숫자를 세기 전에 노이즈부터 걸러냅니다</a><a href="/blog/regional-data-industry-strategy/">지역 데이터 산업 육성 전략에는 무엇이 들어가야 하나요? 현황 진단, 국가 계획 정합성, 5대 과제, 성과지표입니다</a><a href="/blog/forest-carbon-rnd-policy-q4-2026/">이번 분기 산림·탄소중립 분야 R&amp;D 정책 변화는 무엇인가요? 예산은 재난 대응으로, 탄소 연구는 검증 가능한 감축실적으로 옮겨 갔습니다</a><a href="/blog/space-industry-investment-zone-site-analysis/">우주산업 투자진흥지구 입지분석에서는 무엇을 보나요? 법정 요건, 클러스터 역할, 기업 투자 의향을 한 표로 맞춥니다</a></nav>
+</article>
+</main>
+<footer class="ft"><div class="in"><div class="ft-top"><ul class="ft-links"><li><a href="/about/">회사소개</a></li><li><a href="/about/#location">오시는 길</a></li><li><a href="/blog/feed.xml">RSS</a></li><li><a href="/#contact">문의하기</a></li></ul><label class="ft-sel"><span class="skip">사업분야 바로가기</span><select onchange="if(this.value)location.href=this.value"><option value="">사업분야 바로가기</option><option value="/about/">회사소개</option><option value="/business/policy/">정책 기획</option><option value="/business/rnd/">R&amp;D 기획</option><option value="/business/analysis/">조사분석</option><option value="/research/">연구개발</option><option value="/blog/">알림마당</option></select></label></div><div class="ft-brand"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="#126BDA"/><path d="M9 27 L20 12 L31 27" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M20 30 C14 30 12 25 13 21 C17 21 20 24 20 30Z" fill="#7DDB8A"/><path d="M20 30 C26 30 28 25 27 21 C23 21 20 24 20 30Z" fill="#C6F0A8"/></svg><b>이노베리움</b></div><address>대전광역시 유성구 은구비남로33번길 13-8, 304호 · 대표이사 한진아 · 사업자등록번호 416-88-03156<br>문의 <a href="mailto:innoverium@gmail.com">innoverium@gmail.com</a></address><p class="copy">Copyright © 2026 이노베리움 주식회사. All Rights Reserved.</p></div></footer>
+</body>
+</html>
