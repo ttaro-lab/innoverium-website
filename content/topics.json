@@ -238,8 +238,8 @@
    "type": "case",
    "question": "수소 관련 기관 설립 사전타당성 검토에서는 무엇을 따지나요?",
    "area": "에너지",
-   "status": "pending",
-   "post": null
+   "status": "done",
+   "post": "hydrogen-agency-establishment-feasibility"
   },
   {
    "id": "t27",
