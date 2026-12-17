@@ -246,8 +246,8 @@
    "type": "guide",
    "question": "정부 R&D 신규사업 기획보고서에서 자주 지적받는 부분은 무엇인가요?",
    "area": "정책·R&D 기획",
-   "status": "pending",
-   "post": null
+   "status": "done",
+   "post": "rnd-new-program-plan-common-feedback"
   },
   {
    "id": "t28",
