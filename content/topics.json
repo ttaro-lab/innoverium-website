@@ -230,24 +230,24 @@
    "type": "define",
    "question": "그린바이오 소재는 식품·화장품에 어떻게 쓰이나요?",
    "area": "그린바이오",
-   "status": "pending",
-   "post": null
+   "status": "done",
+   "post": "green-bio-materials-food-cosmetics"
   },
   {
    "id": "t26",
    "type": "case",
    "question": "수소 관련 기관 설립 사전타당성 검토에서는 무엇을 따지나요?",
    "area": "에너지",
-   "status": "pending",
-   "post": null
+   "status": "done",
+   "post": "hydrogen-agency-establishment-feasibility"
   },
   {
    "id": "t27",
    "type": "guide",
    "question": "정부 R&D 신규사업 기획보고서에서 자주 지적받는 부분은 무엇인가요?",
    "area": "정책·R&D 기획",
-   "status": "pending",
-   "post": null
+   "status": "done",
+   "post": "rnd-new-program-plan-common-feedback"
   },
   {
    "id": "t28",
