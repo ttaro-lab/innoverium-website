@@ -262,8 +262,8 @@
    "type": "trend",
    "question": "새해 정부 R&D 예산에서 지역 기관이 주목할 변화는 무엇인가요?",
    "area": "동향",
-   "status": "pending",
-   "post": null
+   "status": "done",
+   "post": "2027-government-rnd-budget-regional-changes"
   },
   {
    "id": "t30",
