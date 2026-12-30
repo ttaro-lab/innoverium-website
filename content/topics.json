@@ -294,8 +294,8 @@
    "type": "define",
    "question": "AI-Native 조직과 지식자산화는 무엇을 뜻하나요?",
    "area": "데이터·AI",
-   "status": "pending",
-   "post": null
+   "status": "done",
+   "post": "ai-native-organization-knowledge-assets"
   },
   {
    "id": "t34",
