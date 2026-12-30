@@ -286,8 +286,8 @@
    "type": "guide",
    "question": "스마트팜 실증 테스트를 준비할 때 무엇을 확인해야 하나요?",
    "area": "스마트팜",
-   "status": "pending",
-   "post": null
+   "status": "done",
+   "post": "smart-farm-demonstration-test-checklist"
   },
   {
    "id": "t33",
