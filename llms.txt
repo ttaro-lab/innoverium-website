@@ -43,6 +43,7 @@
 - 2025 국립수목원 고유 R&D 신규사업 기획요소 도출 및 사전기획 (국립수목원)
 
 ## 블로그 글
+- [경제성 분석(B/C)은 어떤 방식으로 하나요? 미래 편익과 비용을 4.5%로 할인해 나눈 값이 1을 넘는지 봅니다](https://www.innoverium.com/blog/cost-benefit-analysis-bc-ratio-method/): 경제성 분석(B/C)은 사업이 앞으로 만들 사회적 편익과 드는 비용을 사회적 할인율 4.5%로 현재가치로 바꾼 뒤, 편익을 비용으로 나눠 1 이상인지 따지는 방법입니다.
 - [AI-Native 조직과 지식자산화는 무엇을 뜻하나요? AI가 일의 첫 단계에 들어가고, 그 AI가 읽을 지식을 조직이 갖추는 것입니다](https://www.innoverium.com/blog/ai-native-organization-knowledge-assets/): AI-Native 조직은 AI가 업무의 기본 단계로 들어가도록 일하는 방식을 다시 짠 조직이고, 지식자산화는 그 AI와 사람이 다시 쓸 수 있게 조직의 경험과 자료를 정리해 두는 일입니다.
 - [스마트팜 실증 테스트를 준비할 때 무엇을 확인해야 하나요? 장소와 방식, 대조구, 측정 항목, 표준 적합성입니다](https://www.innoverium.com/blog/smart-farm-demonstration-test-checklist/): 스마트팜 실증 테스트는 개발한 센서·제어기·로봇·생육모델을 실제 온실에서 작물과 함께 돌려, 성능을 제3자가 믿을 수 있는 숫자로 남기는 일입니다.
 - [현장 중심으로 운영되는 기관의 R&D 전략계획은 어떻게 세우나요? 법정 기능과 상위 계획에서 출발해 성과지표로 끝냅니다](https://www.innoverium.com/blog/field-operation-agency-rnd-strategic-plan/): 현장 중심으로 운영되는 기관의 R&D 전략계획은 설립 근거 법령이 정한 기능과 소관 분야 기본계획을 기준으로, 5년 안팎의 연구 목표와 과제, 성과지표를 정하는 문서입니다.
