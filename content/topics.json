@@ -302,8 +302,8 @@
    "type": "howto",
    "question": "경제성 분석(B/C)은 어떤 방식으로 하나요?",
    "area": "산업 컨설팅",
-   "status": "pending",
-   "post": null
+   "status": "done",
+   "post": "cost-benefit-analysis-bc-ratio-method"
   },
   {
    "id": "t35",
